@@ -2,6 +2,18 @@
 
 import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
+import {
+  Smartphone,
+  Monitor,
+  Nfc,
+  RefreshCw,
+  CreditCard,
+  Copy,
+  Info,
+  Radio,
+  CheckCircle,
+  CircleAlert
+} from "lucide-react";
 
 type AgentStatus = {
   success: boolean;
@@ -149,10 +161,7 @@ export default function NFCPage() {
       setAgentStatus(data);
 
     } catch (error) {
-      console.error(
-        "NFC Local Agent check failed:",
-        error
-      );
+      console.info("NFC Local Agent is currently unavailable.");
 
       setAgentStatus({
         success: false,
@@ -515,210 +524,227 @@ export default function NFCPage() {
   // =========================================================
 
   return (
-    <main className="min-h-screen bg-black text-white p-4 md:p-8">
+    <main className="min-h-screen bg-slate-50 text-slate-900 p-5 md:p-8 lg:p-10">
+      <div className="max-w-7xl mx-auto">
 
-      <div className="max-w-4xl mx-auto">
-
-        {/* HEADER */}
-
-        <div className="mb-10">
-
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">
+        <div className="mb-8">
+          <h1 className="text-3xl font-bold tracking-tight">
             NFC Tools
           </h1>
-
-          <p className="text-gray-400 text-lg">
-            Write and read your digital profile
-            directly from NFC cards and tags.
+          <p className="text-sm text-slate-500 mt-2">
+            Read, write and manage your NFC business cards.
           </p>
-
         </div>
 
-        {/* COMPATIBILITY */}
-
-        <div className="bg-[#081028] border border-white/10 rounded-3xl p-8 mb-8">
-
-          <h2 className="text-2xl font-bold mb-6">
-            NFC Compatibility
-          </h2>
-
-          {/* MOBILE */}
-
-          <div className="mb-6">
-
-            <h3 className="font-semibold text-lg mb-2">
-              📱 Mobile NFC
-            </h3>
-
-            {webNfcSupported ? (
-
-              <p className="text-green-400">
-                ✅ Web NFC is supported.
+        <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-700 to-blue-500 text-white p-7 mb-6">
+          <div className="flex items-center gap-5">
+            <div className="rounded-2xl bg-white/15 p-4">
+              <Nfc size={34} />
+            </div>
+            <div>
+              <h2 className="text-2xl font-bold">
+                Connect with a single tap
+              </h2>
+              <p className="text-sm text-blue-100 mt-2">
+                Turn your NFC card into a powerful digital networking tool.
               </p>
-
-            ) : (
-
-              <p className="text-gray-400">
-                Web NFC is not available in this
-                browser.
-              </p>
-
-            )}
-
+            </div>
           </div>
+        </section>
 
-          {/* WINDOWS */}
+        <section className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm mb-6">
 
-          <div>
-
-            <h3 className="font-semibold text-lg mb-2">
-              🖥️ Windows NFC Reader
-            </h3>
-
-            {localReaderAvailable ? (
-
-              <div>
-
-                <p className="text-green-400">
-                  ✅ NFC Local Agent connected.
-                </p>
-
-                <p className="text-gray-400 mt-1">
-                  Reader:{" "}
-                  {agentStatus?.reader}
-                </p>
-
-                <p className="text-gray-500 text-sm mt-1">
-                  Agent version:{" "}
-                  {agentStatus?.version}
-                </p>
-
-              </div>
-
-            ) : (
-
-              <p className="text-gray-400">
-                ACR122U Local Agent is not
-                currently available.
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <div>
+              <h2 className="text-xl font-bold">
+                NFC Compatibility
+              </h2>
+              <p className="text-sm text-slate-500 mt-1">
+                Check your device and reader availability.
               </p>
-
-            )}
+            </div>
 
             <button
               onClick={checkLocalAgent}
               disabled={checkingAgent}
-              className="mt-4 bg-white/10 hover:bg-white/20 disabled:opacity-50 transition px-5 py-2 rounded-xl"
+              className="inline-flex items-center gap-2 border border-slate-200 rounded-xl px-4 py-3 text-sm font-semibold hover:bg-blue-50 disabled:opacity-50"
             >
-              {checkingAgent
-                ? "Checking..."
-                : "Check NFC Reader"}
+              <RefreshCw size={17} className={checkingAgent ? "animate-spin" : "text-blue-600"} />
+              {checkingAgent ? "Checking..." : "Check NFC Reader"}
             </button>
-
           </div>
 
-        </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 
-        {/* CARD READER */}
-
-        <div className="bg-[#081028] border border-white/10 rounded-3xl p-8 mb-8">
-
-          <h2 className="text-3xl font-bold mb-4">
-            Read NFC Card
-          </h2>
-
-          <p className="text-gray-400 mb-6">
-            Place an NFC card on the ACR122U
-            reader and read the information stored
-            on the card.
-          </p>
-
-          <button
-            onClick={readNfcCard}
-            disabled={
-              readingCard ||
-              !localReaderAvailable
-            }
-            className="bg-green-600 hover:bg-green-700 disabled:opacity-50 transition px-8 py-4 rounded-2xl font-semibold text-lg"
-          >
-            {readingCard
-              ? "Reading NFC Card..."
-              : "Read NFC Card"}
-          </button>
-
-          {(cardUid || storedUrl) && (
-
-            <div className="mt-6 space-y-4">
-
-              {cardUid && (
-
-                <div>
-                  <p className="text-gray-500 text-sm mb-1">
-                    Card UID
-                  </p>
-
-                  <div className="bg-black border border-white/10 rounded-xl p-4 font-mono break-all">
-                    {cardUid}
-                  </div>
+            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="bg-blue-100 text-blue-600 rounded-xl p-3">
+                  <Smartphone size={23} />
                 </div>
+                <h3 className="font-semibold">Mobile NFC</h3>
+              </div>
 
-              )}
+              <span className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold ${
+                webNfcSupported
+                  ? "bg-green-100 text-green-700"
+                  : "bg-slate-200 text-slate-600"
+              }`}>
+                {webNfcSupported ? "Available" : "Not supported"}
+              </span>
 
-              {storedUrl && (
-
-                <div>
-                  <p className="text-gray-500 text-sm mb-1">
-                    Stored URL
-                  </p>
-
-                  <div className="bg-black border border-white/10 rounded-xl p-4 break-all text-blue-400">
-                    {storedUrl}
-                  </div>
-                </div>
-
-              )}
-
+              <p className="text-sm text-slate-500 mt-3">
+                {webNfcSupported
+                  ? "Your browser supports Web NFC."
+                  : "Web NFC is not available in this browser."}
+              </p>
             </div>
 
-          )}
+            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="bg-blue-100 text-blue-600 rounded-xl p-3">
+                  <Monitor size={23} />
+                </div>
+                <h3 className="font-semibold">ACR122U NFC Reader</h3>
+              </div>
 
-        </div>
+              <span className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold ${
+                localReaderAvailable
+                  ? "bg-green-100 text-green-700"
+                  : "bg-amber-100 text-amber-700"
+              }`}>
+                {checkingAgent
+                  ? "Checking..."
+                  : localReaderAvailable
+                  ? "Connected"
+                  : agentStatus?.success
+                  ? "Reader disconnected"
+                  : "Agent unavailable"}
+              </span>
 
-        {/* WRITER */}
+              <p className="text-sm text-slate-500 mt-3">
+                {localReaderAvailable
+                  ? agentStatus?.reader || "NFC reader connected."
+                  : "Connect your reader and start the Windows NFC Local Agent."}
+              </p>
 
-        <div className="bg-[#081028] border border-white/10 rounded-3xl p-8">
-
-          <h2 className="text-3xl font-bold mb-4">
-            Write NFC Card
-          </h2>
-
-          <p className="text-gray-400 mb-6">
-            Use your phone NFC when Web NFC is
-            available, or use the ACR122U reader
-            on Windows.
-          </p>
-
-          {/* URL */}
-
-          <div className="bg-black border border-white/10 rounded-2xl p-4 mb-6 break-all text-sm text-gray-300">
-            {profileUrl ||
-              "Generating NFC token..."}
+              {agentStatus?.success && agentStatus.version && (
+                <p className="text-xs text-slate-500 mt-2">
+                  Agent version: {agentStatus.version}
+                </p>
+              )}
+            </div>
           </div>
+        </section>
 
-          {/* BUTTONS */}
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
 
-          <div className="flex flex-wrap gap-4">
+          <section className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+            <div className="flex items-center gap-3 mb-5">
+              <div className="bg-blue-50 text-blue-600 rounded-xl p-3">
+                <Radio size={23} />
+              </div>
+              <div>
+                <h2 className="text-xl font-bold">Read NFC Card</h2>
+                <p className="text-sm text-slate-500">
+                  Discover information stored on your card.
+                </p>
+              </div>
+            </div>
+
+            <div className="rounded-2xl bg-slate-50 border border-dashed border-slate-300 py-10 text-center mb-5">
+              <CreditCard size={58} className="mx-auto text-blue-400 mb-4" />
+              <p className="font-semibold text-sm">
+                Place your NFC card on the reader
+              </p>
+              <p className="text-xs text-slate-500 mt-2">
+                ACR122U reader connection required
+              </p>
+            </div>
+
+            <button
+              onClick={readNfcCard}
+              disabled={readingCard || !localReaderAvailable}
+              className="w-full rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm py-3.5 disabled:bg-slate-200 disabled:text-slate-500 disabled:cursor-not-allowed transition"
+            >
+              {readingCard ? "Reading NFC Card..." : "Read NFC Card"}
+            </button>
+
+            {(cardUid || storedUrl) && (
+              <div className="mt-5 space-y-4">
+                {cardUid && (
+                  <div>
+                    <p className="text-xs font-semibold text-slate-500 mb-2">
+                      Card UID
+                    </p>
+                    <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 font-mono text-sm break-all">
+                      {cardUid}
+                    </div>
+                  </div>
+                )}
+                {storedUrl && (
+                  <div>
+                    <p className="text-xs font-semibold text-slate-500 mb-2">
+                      Stored URL
+                    </p>
+                    <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm text-blue-600 break-all">
+                      {storedUrl}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+          </section>
+
+          <section className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+            <div className="flex items-center gap-3 mb-5">
+              <div className="bg-blue-50 text-blue-600 rounded-xl p-3">
+                <Nfc size={23} />
+              </div>
+              <div>
+                <h2 className="text-xl font-bold">Write NFC Card</h2>
+                <p className="text-sm text-slate-500">
+                  Program your digital card onto an NFC tag.
+                </p>
+              </div>
+            </div>
+
+            <div className="rounded-2xl bg-slate-50 border border-dashed border-slate-300 py-10 text-center mb-5">
+              <Nfc size={58} className="mx-auto text-blue-400 mb-4" />
+              <p className="font-semibold text-sm">
+                Ready to program your digital identity
+              </p>
+              <p className="text-xs text-slate-500 mt-2">
+                Use mobile NFC or your connected reader
+              </p>
+            </div>
+
+            <p className="text-xs font-semibold text-slate-600 mb-2">
+              Your NFC Card URL
+            </p>
+
+            <div className="flex items-center gap-2 rounded-xl bg-slate-50 border border-slate-200 p-3 mb-4">
+              <p className="flex-1 min-w-0 break-all text-xs text-slate-600">
+                {profileUrl || "Generating NFC token..."}
+              </p>
+              <button
+                onClick={copyUrl}
+                disabled={!profileUrl}
+                title="Copy NFC URL"
+                aria-label="Copy NFC URL"
+                className="shrink-0 rounded-lg bg-white border border-slate-200 p-2 text-blue-600 hover:bg-blue-50 disabled:opacity-50"
+              >
+                <Copy size={17} />
+              </button>
+            </div>
 
             <button
               onClick={writeNFC}
               disabled={
                 writing ||
                 !profileUrl ||
-                (
-                  !webNfcSupported &&
-                  !localReaderAvailable
-                )
+                (!webNfcSupported && !localReaderAvailable)
               }
-              className="bg-blue-600 hover:bg-blue-700 disabled:opacity-50 transition px-8 py-4 rounded-2xl font-semibold text-lg"
+              className="w-full rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm py-3.5 disabled:bg-slate-200 disabled:text-slate-500 disabled:cursor-not-allowed transition"
             >
               {writing
                 ? "Writing NFC..."
@@ -727,58 +753,54 @@ export default function NFCPage() {
                 : "Write NFC Card with ACR122U"}
             </button>
 
-            <button
-              onClick={copyUrl}
-              disabled={!profileUrl}
-              className="bg-white/10 hover:bg-white/20 disabled:opacity-50 transition px-8 py-4 rounded-2xl font-semibold text-lg"
-            >
-              Copy NFC URL
-            </button>
-
-          </div>
-
-          {/* METHOD */}
-
-          <div className="mt-6 text-sm text-gray-500">
-
-            {webNfcSupported ? (
-
-              <p>
-                📱 Writing method: Mobile Web NFC
-              </p>
-
-            ) : localReaderAvailable ? (
-
-              <p>
-                🖥️ Writing method: ACR122U Local
-                Agent
-              </p>
-
-            ) : (
-
-              <p>
-                Connect an ACR122U reader or use a
-                browser with Web NFC support.
-              </p>
-
-            )}
-
-          </div>
-
-          {/* MESSAGE */}
-
-          {message && (
-
-            <div className="mt-6 text-lg">
-              {message}
-            </div>
-
-          )}
-
+            <p className="text-xs text-slate-500 mt-4">
+              {webNfcSupported
+                ? "Writing method: Mobile Web NFC"
+                : localReaderAvailable
+                ? "Writing method: ACR122U Local Agent"
+                : "Connect a supported NFC reader to enable writing."}
+            </p>
+          </section>
         </div>
 
-      </div>
+        {message && (
+          <div
+            role="status"
+            className={`mt-6 flex items-center gap-3 rounded-2xl border p-5 text-sm ${
+              message.startsWith("❌")
+                ? "bg-red-50 border-red-200 text-red-700"
+                : message.startsWith("⚠")
+                ? "bg-amber-50 border-amber-200 text-amber-700"
+                : message.startsWith("✅")
+                ? "bg-green-50 border-green-200 text-green-700"
+                : "bg-blue-50 border-blue-200 text-blue-700"
+            }`}
+          >
+            {message.startsWith("✅")
+              ? <CheckCircle size={20} className="shrink-0" />
+              : <CircleAlert size={20} className="shrink-0" />}
+            {message}
+          </div>
+        )}
 
+        <section className="mt-6 rounded-2xl border border-blue-100 bg-blue-50 p-5">
+          <div className="flex items-start gap-3">
+            <Info size={21} className="text-blue-600 shrink-0" />
+            <div>
+              <h3 className="font-semibold text-blue-900">
+                Getting started with NFC
+              </h3>
+              <p className="text-sm text-blue-700 mt-2 leading-relaxed">
+                For desktop NFC programming, connect your ACR122U reader
+                to a Windows computer and start the NFC Local Agent.
+                For mobile programming, use a compatible device and
+                browser with Web NFC support.
+              </p>
+            </div>
+          </div>
+        </section>
+
+      </div>
     </main>
   );
 }

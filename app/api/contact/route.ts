@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { resend } from "@/lib/resend";
+import { getResend } from "@/lib/resend";
 
 export async function POST(request: Request) {
   try {
@@ -24,7 +24,9 @@ export async function POST(request: Request) {
       );
     }
 
-    await resend.emails.send({
+    const resend = getResend();
+
+    const { error: sendError } = await resend.emails.send({
       from: "iLinq Team <noreply@ilinq.team>",
       to: "support@ilinq.team",
       subject: `Contact Form: ${subject}`,
@@ -55,6 +57,10 @@ export async function POST(request: Request) {
         </p>
       `,
     });
+
+    if (sendError) {
+      throw new Error(sendError.message);
+    }
 
     return NextResponse.json({
       success: true,

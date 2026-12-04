@@ -1,174 +1,359 @@
 import Link from "next/link";
-import Image from "next/image";
+import {
+  Check,
+  ArrowRight,
+  CreditCard,
+  Nfc,
+  Building2,
+} from "lucide-react";
+
+import Navbar from "../components/Navbar";
+import SmoothScroll from "../components/SmoothScroll";
+
+const plans = [
+  {
+    name: "Free",
+    price: "$0",
+    period: "",
+    description: "Everything you need to start networking.",
+    features: [
+      "Digital Profile",
+      "QR Code Sharing",
+      "Social Links",
+      "Basic Customization",
+      "Community Support",
+    ],
+    action: "Get Started",
+    href: "/signup",
+    featured: false,
+  },
+  {
+    name: "Professional",
+    price: "$4.99",
+    period: "/ month",
+    description: "For professionals building stronger connections.",
+    features: [
+      "Everything in Free",
+      "NFC Card Support",
+      "Analytics",
+      "Custom Branding",
+      "Priority Support",
+    ],
+    action: "Coming Soon",
+    href: "",
+    featured: true,
+  },
+  {
+    name: "Business",
+    price: "$14.99",
+    period: "/ month",
+    description: "Powerful networking for growing businesses.",
+    features: [
+      "Everything in Professional",
+      "Team Management",
+      "Multiple Profiles",
+      "Advanced Analytics",
+      "Premium Support",
+    ],
+    action: "Coming Soon",
+    href: "",
+    featured: false,
+  },
+  {
+    name: "Enterprise",
+    price: "Custom Quote",
+    period: "",
+    description: "Tailored solutions for your organization.",
+    features: [
+      "Team Dashboard",
+      "Employee Profiles",
+      "Custom NFC Cards",
+      "Dedicated Support",
+      "Custom Solutions",
+    ],
+    action: "Contact Sales",
+    href: "/contact",
+    featured: false,
+  },
+];
+
+const cards = [
+  {
+    name: "Basic NFC Card",
+    price: "$9.99",
+    description: "A simple and professional way to share your digital identity.",
+    icon: CreditCard,
+    style: "bg-white text-slate-900 border border-slate-200",
+  },
+  {
+    name: "Premium NFC Card",
+    price: "$19.99",
+    description: "Make a lasting impression with premium networking.",
+    icon: Nfc,
+    style: "bg-slate-900 text-white",
+  },
+  {
+    name: "Custom Business Cards",
+    price: "Custom Quote",
+    description: "Personalized NFC cards for your company and team.",
+    icon: Building2,
+    style: "bg-blue-600 text-white",
+  },
+];
+
 export default function PricingPage() {
   return (
-    <main className="min-h-screen bg-black text-white">
-      <div className="max-w-6xl mx-auto px-6 py-16">
+    <main className="min-h-screen bg-white text-slate-900">
+      <SmoothScroll />
+      <Navbar />
 
-        {/* Back Button */}
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 mb-8 px-4 py-2 border border-blue-700 rounded-lg bg-blue-950 hover:bg-blue-900 transition text-blue-300 hover:text-white"
-        >
-          <span>🏠</span>
-          <span>Back to Home</span>
-        </Link>
+      {/* Pricing Header */}
+      <section className="bg-gradient-to-br from-white via-slate-50 to-blue-50">
+        <div className="max-w-7xl mx-auto px-6 lg:px-10 py-20 text-center">
+          <span className="inline-flex rounded-full bg-blue-100 px-4 py-2 text-xs font-bold tracking-wider text-blue-700">
+            SIMPLE, TRANSPARENT PRICING
+          </span>
 
-        {/* Header */}
-        <div className="text-center mb-12">
-          <Image
-            src="/iLinq-Logo.png"
-            alt="iLinq.Team"
-            width={220}
-            height={220}
-            className="mx-auto"
-            priority
-          />
-
-          <h1 className="text-5xl font-bold mt-6 mb-4">
-            Pricing Plans
+          <h1 className="mt-6 text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight">
+            Choose the right
+            <span className="block text-blue-600">
+              plan for you.
+            </span>
           </h1>
 
-          <p className="text-gray-400">
-            Choose the plan that best fits your networking needs.
+          <p className="mt-6 max-w-2xl mx-auto text-lg leading-relaxed text-slate-600">
+            From individual professionals to growing businesses,
+            find the right digital networking solution for your needs.
           </p>
         </div>
+      </section>
 
-{/* Plans */}
-<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+      {/* Subscription Plans */}
+      <section className="max-w-7xl mx-auto px-6 lg:px-10 py-16 lg:py-20">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
+          {plans.map((plan) => (
+            <article
+              key={plan.name}
+              className={`relative flex flex-col rounded-3xl p-7 transition-shadow duration-300 ${
+                plan.featured
+                  ? "bg-blue-600 text-white shadow-xl shadow-blue-200"
+                  : "bg-white text-slate-900 border border-slate-200 shadow-sm hover:shadow-lg"
+              }`}
+            >
+              <div className="h-8">
+                {plan.featured && (
+                  <span className="inline-flex rounded-full bg-white/20 px-3 py-1 text-xs font-bold">
+                    MOST POPULAR
+                  </span>
+                )}
+              </div>
 
-  {/* Free */}
-  <div className="bg-blue-950 border border-blue-800 rounded-xl p-6">
-    <h2 className="text-3xl font-bold mb-2">Free</h2>
-    <p className="text-4xl font-bold mb-6">$0</p>
+              <h2 className="mt-3 text-2xl font-bold">
+                {plan.name}
+              </h2>
 
-    <ul className="space-y-3 text-gray-300">
-      <li>✔ Digital Profile</li>
-      <li>✔ QR Code Sharing</li>
-      <li>✔ Social Links</li>
-      <li>✔ Basic Customization</li>
-      <li>✔ Community Support</li>
-    </ul>
-  </div>
-
-  {/* Professional */}
-  <div className="bg-blue-950 border-2 border-blue-500 rounded-xl p-6">
-    <div className="inline-block bg-blue-500 text-white text-sm px-3 py-1 rounded-full mb-4">
-      Most Popular
-    </div>
-
-    <h2 className="text-3xl font-bold mb-2 text-blue-300">
-      Professional
-    </h2>
-
-    <p className="text-4xl font-bold mb-6">
-      $4.99
-      <span className="text-lg text-gray-400"> / month</span>
-    </p>
-
-    <ul className="space-y-3 text-gray-300">
-      <li>✔ Everything in Free</li>
-      <li>✔ NFC Card Support</li>
-      <li>✔ Analytics</li>
-      <li>✔ Custom Branding</li>
-      <li>✔ Priority Support</li>
-    </ul>
-  </div>
-
-  {/* Business */}
-  <div className="bg-blue-950 border border-blue-800 rounded-xl p-6">
-    <h2 className="text-3xl font-bold mb-2">
-      Business
-    </h2>
-
-    <p className="text-4xl font-bold mb-6">
-      $14.99
-      <span className="text-lg text-gray-400"> / month</span>
-    </p>
-
-    <ul className="space-y-3 text-gray-300">
-      <li>✔ Everything in Professional</li>
-      <li>✔ Team Management</li>
-      <li>✔ Multiple Profiles</li>
-      <li>✔ Advanced Analytics</li>
-      <li>✔ Premium Support</li>
-    </ul>
-  </div>
-
-  {/* Enterprise */}
-  <div className="bg-blue-950 border border-blue-800 rounded-xl p-6">
-    <h2 className="text-3xl font-bold mb-2">
-      Enterprise
-    </h2>
-
-    <p className="text-gray-400 mb-4">
-      Custom business solutions.
-    </p>
-
-    <p className="text-4xl font-bold mb-6">
-      Custom Quote
-    </p>
-
-    <ul className="space-y-3 text-gray-300">
-      <li>✔ Team Dashboard</li>
-      <li>✔ Employee Profiles</li>
-      <li>✔ Custom NFC Cards</li>
-      <li>✔ Dedicated Support</li>
-      <li>✔ Custom Solutions</li>
-    </ul>
-
-    <div className="mt-6">
-      <Link
-        href="/contact"
-        className="inline-block bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg"
-      >
-        Contact Sales
-      </Link>
-    </div>
-  </div>
-
-</div>
-        {/* NFC Pricing */}
-        <div className="bg-blue-950 border border-blue-800 rounded-xl p-8">
-
-          <h2 className="text-3xl font-bold mb-6 text-center">
-            NFC Card Pricing
-          </h2>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 mb-12">
-
-            <div>
-              <h3 className="text-xl font-semibold mb-2">
-                Basic NFC Card
-              </h3>
-              <p className="text-2xl font-bold">
-                Starting at $9.99
+              <p className={`mt-3 min-h-16 text-sm leading-relaxed ${
+                plan.featured ? "text-blue-100" : "text-slate-500"
+              }`}>
+                {plan.description}
               </p>
-            </div>
 
-            <div>
-              <h3 className="text-xl font-semibold mb-2">
-                Premium NFC Card
-              </h3>
-              <p className="text-2xl font-bold">
-                Starting at $19.99
-              </p>
-            </div>
+              <div className="mt-5 min-h-16 flex flex-wrap items-baseline gap-1">
+                <span className={`font-extrabold tracking-tight ${
+                  plan.name === "Enterprise"
+                    ? "text-3xl"
+                    : "text-4xl"
+                }`}>
+                  {plan.price}
+                </span>
 
-            <div>
-              <h3 className="text-xl font-semibold mb-2">
-                Custom Business Cards
-              </h3>
-              <p className="text-2xl font-bold">
-                Contact Us
-              </p>
-            </div>
+                <span className={`text-sm ${
+                  plan.featured ? "text-blue-100" : "text-slate-500"
+                }`}>
+                  {plan.period}
+                </span>
+              </div>
 
+              <div className={`my-6 border-t ${
+                plan.featured ? "border-white/25" : "border-slate-200"
+              }`} />
+
+              <ul className="space-y-4 flex-1">
+                {plan.features.map((feature) => (
+                  <li key={feature} className="flex items-start gap-3 text-sm">
+                    <Check
+                      size={18}
+                      className={`shrink-0 ${
+                        plan.featured ? "text-white" : "text-blue-600"
+                      }`}
+                      aria-hidden="true"
+                    />
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-9">
+                {plan.href ? (
+                  <Link
+                    href={plan.href}
+                    className="flex items-center justify-center gap-2 w-full rounded-xl bg-blue-600 hover:bg-blue-700 px-4 py-3.5 text-sm font-bold text-white transition-colors"
+                  >
+                    {plan.action}
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
+                ) : (
+                  <button
+                    type="button"
+                    disabled
+                    className={`w-full rounded-xl px-4 py-3.5 text-sm font-bold cursor-not-allowed ${
+                      plan.featured
+                        ? "bg-white text-blue-700"
+                        : "bg-slate-100 text-slate-500"
+                    }`}
+                  >
+                    {plan.action}
+                  </button>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* NFC Card Pricing */}
+      <section className="bg-slate-50 border-y border-slate-200">
+        <div className="max-w-7xl mx-auto px-6 lg:px-10 py-20">
+          <div className="text-center max-w-2xl mx-auto">
+            <span className="text-sm font-bold tracking-wider text-blue-600">
+              SMART NETWORKING
+            </span>
+
+            <h2 className="mt-4 text-4xl font-extrabold tracking-tight">
+              NFC Card Collection
+            </h2>
+
+            <p className="mt-4 text-slate-600">
+              Connect with a simple tap. Choose the card that
+              complements your professional identity.
+            </p>
           </div>
 
-        </div>
+          <div className="mt-12 grid md:grid-cols-3 gap-8">
+            {cards.map((card) => (
+              <article
+                key={card.name}
+                className="flex flex-col rounded-3xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-lg transition-shadow"
+              >
+                <div className={`aspect-[1.7] rounded-2xl p-6 flex flex-col justify-between shadow-md ${card.style}`}>
+                  <div className="flex justify-between items-center">
+                    <span className="text-xl font-bold tracking-tight">
+                      iLinq.Team
+                    </span>
+                    <card.icon size={28} aria-hidden="true" />
+                  </div>
 
-      </div>
+                  <div className="flex items-end justify-between">
+                    <span className="text-xs tracking-widest opacity-70">
+                      SMART DIGITAL CARD
+                    </span>
+                    <Nfc size={24} aria-hidden="true" />
+                  </div>
+                </div>
+
+                <h3 className="mt-7 text-xl font-bold">
+                  {card.name}
+                </h3>
+
+                <p className="mt-3 text-sm leading-relaxed text-slate-500 flex-1">
+                  {card.description}
+                </p>
+
+                <div className="mt-6">
+                  {card.price !== "Custom Quote" && (
+                    <p className="text-xs text-slate-500">
+                      Starting at
+                    </p>
+                  )}
+
+                  <p className="mt-1 text-3xl font-extrabold">
+                    {card.price}
+                  </p>
+                </div>
+
+                <Link
+                  href="/contact"
+                  className="mt-6 block rounded-xl border border-blue-200 px-4 py-3 text-center text-sm font-bold text-blue-600 hover:bg-blue-50 transition-colors"
+                >
+                  Contact Sales
+                </Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Contact CTA */}
+      <section className="bg-blue-600 text-white">
+        <div className="max-w-5xl mx-auto px-6 py-16 text-center">
+          <h2 className="text-3xl sm:text-4xl font-extrabold">
+            Need help choosing a plan?
+          </h2>
+
+          <p className="mt-4 text-blue-100 text-lg">
+            Our team is here to help you find the right solution.
+          </p>
+
+          <Link
+            href="/contact"
+            className="mt-8 inline-flex items-center gap-2 rounded-xl bg-white px-7 py-4 font-bold text-blue-600 hover:bg-blue-50 transition-colors"
+          >
+            Talk to Our Team
+            <ArrowRight size={18} aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-slate-950 text-slate-300">
+        <div className="max-w-7xl mx-auto px-6 lg:px-10 py-14">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+            <div>
+              <Link href="/" className="text-2xl font-extrabold text-white">
+                iLinq<span className="text-blue-400">.Team</span>
+              </Link>
+              <p className="mt-4 text-sm leading-relaxed text-slate-400">
+                Your professional identity. Connected everywhere.
+              </p>
+            </div>
+
+            <div className="space-y-3 text-sm">
+              <h3 className="font-bold text-white">Product</h3>
+              <Link className="block hover:text-white" href="/#features">Features</Link>
+              <Link className="block hover:text-white" href="/pricing">Pricing</Link>
+              <Link className="block hover:text-white" href="/signup">Get Started</Link>
+              <Link className="block hover:text-white" href="/login">Log in</Link>
+            </div>
+
+            <div className="space-y-3 text-sm">
+              <h3 className="font-bold text-white">Company</h3>
+              <Link className="block hover:text-white" href="/about">About Us</Link>
+              <Link className="block hover:text-white" href="/contact">Contact Us</Link>
+              <Link className="block hover:text-white" href="/support">Support</Link>
+            </div>
+
+            <div className="space-y-3 text-sm">
+              <h3 className="font-bold text-white">Legal</h3>
+              <Link className="block hover:text-white" href="/privacy-policy">Privacy Policy</Link>
+              <Link className="block hover:text-white" href="/terms-of-service">Terms of Service</Link>
+            </div>
+          </div>
+
+          <div className="mt-12 border-t border-slate-800 pt-7 text-sm text-slate-500">
+            © {new Date().getFullYear()} iLinq.Team (Imran IT Solutions) — All rights reserved.
+          </div>
+        </div>
+      </footer>
     </main>
   );
 }

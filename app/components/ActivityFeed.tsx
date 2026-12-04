@@ -1,3 +1,5 @@
+import { Eye, QrCode, Nfc, Users, Activity as ActivityIcon } from "lucide-react";
+
 interface Activity {
 
   id: string;
@@ -18,7 +20,7 @@ export default function ActivityFeed({
 
   return (
 
-    <div className="bg-[#081028] border border-white/10 rounded-3xl p-6 mt-10">
+    <div className="w-full">
 
         <div className="space-y-4">
 
@@ -28,7 +30,7 @@ export default function ActivityFeed({
 
             <div
               key={activity.id}
-              className="bg-black/30 rounded-2xl p-4 border border-white/5"
+              className="bg-slate-50 rounded-xl p-4 border border-slate-100"
             >
 
               <div className="flex items-center justify-between gap-4">
@@ -41,7 +43,7 @@ export default function ActivityFeed({
 
                   </p>
 
-                  <p className="text-sm text-gray-400 mt-1">
+                  <p className="text-sm text-slate-500 mt-1">
 
                     {new Date(
                       activity.createdAt
@@ -51,21 +53,21 @@ export default function ActivityFeed({
 
                 </div>
 
-                <div className="text-2xl">
+                <div className="shrink-0 w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
 
                   {activity.type ===
                   "PROFILE_VIEW"
-                    ? "👀"
+                    ? <Eye size={19} />
                     : activity.type ===
                       "QR_SCAN"
-                    ? "📱"
+                    ? <QrCode size={19} />
                     : activity.type ===
                       "NFC_TAP"
-                    ? "📶"
+                    ? <Nfc size={19} />
                     : activity.type ===
                       "NEW_LEAD"
-                    ? "🤝"
-                    : "⚡"}
+                    ? <Users size={19} />
+                    : <ActivityIcon size={19} />}
 
                 </div>
 
@@ -77,7 +79,7 @@ export default function ActivityFeed({
 
         ) : (
 
-          <div className="text-gray-400">
+          <div className="text-slate-500">
 
             No recent activity yet.
 

@@ -1,4 +1,4 @@
-import { resend } from "@/lib/resend";
+import { getResend } from "@/lib/resend";
 
 import { NextResponse } from "next/server";
 
@@ -77,7 +77,7 @@ export async function POST(
       `https://ilinq.team/reset-password?token=${resetToken}`;
 
     // Send reset email
-    await resend.emails.send({
+    await getResend().emails.send({
 
       from: "iLinq Team <noreply@ilinq.team>",
       to: email,

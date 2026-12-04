@@ -1,3 +1,4 @@
+import { prisma } from "@/lib/prisma";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { redirect } from "next/navigation";
@@ -15,8 +16,18 @@ export default async function DashboardLayout({
     redirect("/login");
   }
 
+  const membership = session.user?.email
+    ? await prisma.user.findUnique({
+        where: { email: session.user.email },
+        select: { plan: true },
+      })
+    : null;
+
+  const nfcLocked =
+    !membership?.plan || membership.plan === "FREE";
+
   return (
-    <DashboardShell>
+    <DashboardShell nfcLocked={nfcLocked}>
       {children}
     </DashboardShell>
   );

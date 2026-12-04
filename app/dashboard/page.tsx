@@ -1,3 +1,13 @@
+import {
+  CreditCard,
+  Pencil,
+  Eye,
+  Nfc,
+  ArrowRight,
+  Users,
+  Lock,
+} from "lucide-react";
+
 import { getServerSession } from "next-auth";
 
 import { redirect } from "next/navigation";
@@ -128,122 +138,80 @@ export default async function DashboardPage() {
     ? realChartData
     : [];
 
+  const planName =
+    user?.plan === "STARTER"
+      ? "Professional"
+      : user?.plan === "PRO"
+      ? "BUSINESS"
+      : user?.plan === "PREMIUM"
+      ? "Enterprise"
+      : user?.plan || "FREE";
+
+  const nfcLocked = !user?.plan || user.plan === "FREE";
+
+  const nfcHref = nfcLocked
+    ? "/manage-subscription"
+    : "/dashboard/nfc";
+
   return (
 
-    <main className="min-h-screen bg-black text-white p-4 lg:p-8 xl:p-10">
+    <main className="min-h-screen bg-slate-50 text-slate-900 p-4 lg:p-8 xl:p-10">
 
       <div className="max-w-[1600px] mx-auto px-2 xl:px-6">
 
         {/* Header */}
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 mb-10">
-
-          <div>
-
-            <h1 className="text-4xl md:text-5xl font-bold">
-
-              Dashboard
-
-            </h1>
-
-            <p className="text-gray-400 mt-2">
-
-              Welcome back,
-              {" "}
-              {user?.profile?.fullName || "User"}
-
-            </p>
-
-            <p className="text-sm text-gray-500 mt-1">
-
-              {session.user.email}
-
-            </p>
-
-          </div>
-
-          <div className="flex flex-wrap items-center gap-4">
-
-<a
-  href="/manage-subscription"
-  className="bg-purple-600 hover:bg-purple-700 transition px-5 py-3 rounded-2xl font-medium"
->
-
-  Manage Subscription
-
-</a>
-
-            {user?.plan === "FREE" ? (
-
-  <a
-    href="/manage-subscription"
-    className="bg-gray-600 hover:bg-gray-700 transition px-5 py-3 rounded-2xl font-medium"
-  >
-    NFC Tools 🔒
-  </a>
-
-) : (
-
-  <a
-    href="/dashboard/nfc"
-    className="bg-blue-600 hover:bg-blue-700 transition px-5 py-3 rounded-2xl font-medium"
-  >
-    NFC Tools
-  </a>
-
-)}
-
-            <form
-              action="/api/auth/signout"
-              method="POST"
-            >
-
-              <button
-                type="submit"
-                className="bg-red-600 hover:bg-red-700 transition px-5 py-3 rounded-2xl font-medium"
-              >
-
-                Logout
-
-              </button>
-
-            </form>
-
-          </div>
-
+        <div className="mb-7">
+          <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight">
+            Dashboard
+          </h1>
+          <p className="text-slate-500 mt-2">
+            Welcome back, {user?.profile?.fullName || "User"}
+          </p>
+          <p className="text-sm text-slate-500 mt-1">
+            {session.user.email}
+          </p>
         </div>
 
-        {/* Stats Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-6">
+        {/* Membership Banner */}
+        <section className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-blue-700 via-blue-600 to-blue-500 text-white p-6 md:p-8 mb-6 shadow-sm">
 
-          <div className="bg-gradient-to-r from-blue-600 to-cyan-500 rounded-3xl p-6">
+          <div className="absolute -right-16 -top-24 w-80 h-80 rounded-full border-[45px] border-white/5 pointer-events-none" />
 
-            <p className="text-sm text-white/80 mb-2">
+          <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-6">
 
-              Current Plan
+            <div className="flex items-center gap-5">
+              <div className="hidden sm:flex w-16 h-16 rounded-2xl bg-white/15 border border-white/20 items-center justify-center">
+                <CreditCard size={30} />
+              </div>
 
-            </p>
+              <div>
+                <p className="text-sm font-medium text-blue-100">
+                  Your Membership
+                </p>
 
-            <h2 className="text-2xl font-bold leading-tight">
-  {user?.plan === "STARTER"
-    ? "Professional"
-    : user?.plan === "PRO"
-    ? "BUSINESS"
-    : user?.plan === "PREMIUM"
-    ? "Enterprise"
-    : user?.plan || "FREE"}
-</h2>
+                <h2 className="text-3xl font-bold mt-1">
+                  {planName} Plan
+                </h2>
 
-<p className="text-sm text-white/70 mt-2">
-  {(user?.plan === "STARTER"
-    ? "Professional"
-    : user?.plan === "PRO"
-    ? "BUSINESS"
-    : user?.plan === "PREMIUM"
-    ? "Enterprise"
-    : user?.plan || "FREE") + " Plan"}
-</p>
+                <p className="text-sm text-blue-100 mt-2">
+                  Manage your membership and explore your benefits.
+                </p>
+              </div>
+            </div>
+
+            <a
+              href="/manage-subscription"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-white text-blue-700 px-5 py-3 text-sm font-semibold hover:bg-blue-50 transition shadow-sm"
+            >
+              Manage Subscription
+              <ArrowRight size={17} />
+            </a>
 
           </div>
+        </section>
+
+        {/* Stats Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
 
 <StatsCard
   title="Profile Views"
@@ -271,18 +239,84 @@ export default async function DashboardPage() {
 
         </div>
 
-        {/* Analytics Chart */}
-        <AnalyticsChart
-          data={chartData}
-        />
+        {/* Analytics and Quick Actions */}
+        <div className="grid grid-cols-1 xl:grid-cols-3 gap-6 mt-6 items-stretch">
+
+          <div className="xl:col-span-2 min-w-0">
+            <AnalyticsChart data={chartData} />
+          </div>
+
+          <section className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+
+            <h2 className="text-xl font-bold">
+              Quick Actions
+            </h2>
+
+            <p className="text-sm text-slate-500 mt-1 mb-6">
+              Everything you need, one click away.
+            </p>
+
+            <div className="space-y-3">
+
+              {[
+                {
+                  title: "Edit Profile",
+                  description: "Update your digital identity",
+                  href: "/dashboard/profile",
+                  icon: Pencil,
+                },
+                {
+                  title: "View My Card",
+                  description: "Preview your digital business card",
+                  href: "/dashboard/view-profile",
+                  icon: Eye,
+                },
+                {
+                  title: "Open NFC Tools",
+                  description: nfcLocked
+                    ? "Upgrade to access NFC tools"
+                    : "Manage your NFC cards",
+                  href: nfcHref,
+                  icon: nfcLocked ? Lock : Nfc,
+                },
+              ].map((action) => (
+                <a
+                  key={action.title}
+                  href={action.href}
+                  className="group flex items-center gap-3 rounded-xl border border-slate-200 p-4 hover:border-blue-200 hover:bg-blue-50 transition"
+                >
+                  <div className="w-11 h-11 shrink-0 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                    <action.icon size={21} />
+                  </div>
+
+                  <div className="flex-1 min-w-0">
+                    <p className="font-semibold text-sm">
+                      {action.title}
+                    </p>
+                    <p className="text-xs text-slate-500 mt-1">
+                      {action.description}
+                    </p>
+                  </div>
+
+                  <ArrowRight
+                    size={17}
+                    className="shrink-0 text-slate-400 group-hover:text-blue-600"
+                  />
+                </a>
+              ))}
+
+            </div>
+          </section>
+
+        </div>
 
         {/* Bottom Grid */}
-        <div className="grid grid-cols-1 xl:grid-cols-2 gap-8 mt-10 items-start">
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 mt-6 items-stretch">
 
           {/* Activity Feed */}
-          <div className="bg-[#081028] border border-white/10 rounded-3xl p-6">
+          <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
 
-            <h2 className="text-2xl font-bold mb-6">
+            <h2 className="text-xl font-bold mb-5">
 
               Recent Activity
 
@@ -301,13 +335,19 @@ export default async function DashboardPage() {
           </div>
 
           {/* Recent Leads */}
-          <div className="bg-[#081028] border border-white/10 rounded-3xl p-6">
+          <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
 
-            <h2 className="text-2xl font-bold mb-6">
-
-              Recent Leads
-
-            </h2>
+            <div className="flex items-center justify-between gap-3 mb-5">
+              <h2 className="text-xl font-bold">
+                Recent Leads
+              </h2>
+              <a
+                href="/dashboard/leads"
+                className="text-sm font-semibold text-blue-600 hover:text-blue-700"
+              >
+                View All →
+              </a>
+            </div>
 
             <div className="space-y-4 max-h-[500px] overflow-y-auto pr-2">
 
@@ -317,7 +357,7 @@ export default async function DashboardPage() {
 
                   <div
                     key={lead.id}
-                    className="bg-black/30 border border-white/5 rounded-2xl p-4"
+                    className="bg-slate-50 border border-slate-100 rounded-xl p-4"
                   >
 
                     <div className="flex items-center justify-between gap-4">
@@ -330,13 +370,13 @@ export default async function DashboardPage() {
 
                         </p>
 
-                        <p className="text-sm text-gray-400">
+                        <p className="text-sm text-slate-500">
 
                           {lead.email || "No Email"}
 
                         </p>
 
-                        <p className="text-sm text-gray-500 mt-1">
+                        <p className="text-sm text-slate-500 mt-1">
 
                           {lead.company || "No Company"}
 
@@ -344,7 +384,7 @@ export default async function DashboardPage() {
 
                       </div>
 
-                      <div className="text-sm text-gray-500">
+                      <div className="text-sm text-slate-500">
 
                         {new Date(
                           lead.createdAt
@@ -360,10 +400,22 @@ export default async function DashboardPage() {
 
               ) : (
 
-                <div className="text-gray-400">
-
-                  No leads yet.
-
+                <div className="min-h-[220px] flex flex-col items-center justify-center text-center px-4">
+                  <div className="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
+                    <Users size={26} />
+                  </div>
+                  <h3 className="font-semibold text-slate-900">
+                    No leads yet
+                  </h3>
+                  <p className="text-sm text-slate-500 mt-2">
+                    Your new connections will appear here.
+                  </p>
+                  <a
+                    href="/dashboard/qr"
+                    className="mt-4 text-sm font-semibold text-blue-600 hover:text-blue-700"
+                  >
+                    Share your profile →
+                  </a>
                 </div>
 
               )}

@@ -6,22 +6,24 @@ import Sidebar from "../components/Sidebar";
 
 interface DashboardShellProps {
   children: ReactNode;
+  nfcLocked: boolean;
 }
 
 export default function DashboardShell({
   children,
+  nfcLocked,
 }: DashboardShellProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-black">
+    <div className="min-h-screen bg-slate-50 text-slate-900">
 
       {/* Mobile Header */}
-      <header className="lg:hidden h-16 sticky top-0 z-30 border-b border-white/10 bg-[#081028] flex items-center justify-between px-4">
+      <header className="lg:hidden h-16 sticky top-0 z-30 border-b border-slate-200 bg-white flex items-center justify-between px-4">
 
         <button
           onClick={() => setSidebarOpen(true)}
-          className="text-white"
+          className="text-slate-700"
         >
           <Menu size={28} />
         </button>
@@ -32,13 +34,13 @@ export default function DashboardShell({
     alt="iLinq.Team"
     className="w-8 h-8"
   />
-  <span className="text-white font-bold text-lg">
+  <span className="text-slate-900 font-bold text-lg">
     iLinq.Team
   </span>
 </div>
 
-        <div className="w-9 h-9 rounded-full overflow-hidden border border-white/20 bg-[#111827] flex items-center justify-center">
-  <span className="text-white text-sm font-semibold">
+        <div className="w-9 h-9 rounded-full overflow-hidden border border-blue-100 bg-blue-50 flex items-center justify-center">
+  <span className="text-blue-600 text-sm font-semibold">
     U
   </span>
 </div>
@@ -48,14 +50,14 @@ export default function DashboardShell({
       <div className="flex">
 
         {/* Desktop Sidebar */}
-        <div className="hidden lg:block">
-          <Sidebar />
+        <div className="hidden lg:block sticky top-0 h-screen shrink-0">
+          <Sidebar nfcLocked={nfcLocked} />
         </div>
 
         {/* Main Content */}
-        <main className="flex-1">
+        <div className="flex-1 min-w-0">
           {children}
-        </main>
+        </div>
 
       </div>
 
@@ -80,12 +82,12 @@ export default function DashboardShell({
 
           <button
             onClick={() => setSidebarOpen(false)}
-            className="absolute right-4 top-4 text-white"
+            className="absolute right-4 top-4 z-10 text-slate-600"
           >
             <X size={24} />
           </button>
 
-          <Sidebar onNavigate={() => setSidebarOpen(false)} />
+          <Sidebar nfcLocked={nfcLocked} onNavigate={() => setSidebarOpen(false)} />
 
         </div>
 

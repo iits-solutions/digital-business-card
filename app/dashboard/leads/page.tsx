@@ -44,20 +44,20 @@ export default async function LeadsPage() {
 
   return (
 
-    <main className="min-h-screen bg-black text-white p-8">
+    <main className="min-h-screen bg-slate-50 text-slate-900 p-5 md:p-8 lg:p-10">
 
       <div className="max-w-7xl mx-auto">
 
         {/* Header */}
-        <div className="mb-10">
+        <div className="mb-8">
 
-          <h1 className="text-5xl font-bold mb-4">
+          <h1 className="text-3xl font-bold tracking-tight mb-2">
 
             Leads Management
 
           </h1>
 
-          <p className="text-gray-400 text-lg">
+          <p className="text-sm text-slate-500">
 
             Manage and track all captured leads.
 

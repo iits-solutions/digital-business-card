@@ -4,119 +4,104 @@ import { useState } from "react";
 import Link from "next/link";
 
 export default function Navbar() {
-
   const [menuOpen, setMenuOpen] = useState(false);
 
+  const links = [
+    { label: "Home", href: "/" },
+    { label: "Features", href: "/#features" },
+    { label: "Pricing", href: "/pricing" },
+    { label: "About Us", href: "/about" },
+  ];
+
   return (
+    <nav className="sticky top-0 z-50 w-full bg-white text-slate-900 border-b border-slate-200 shadow-sm">
 
-    <nav className="relative w-full bg-black border-b border-gray-800 px-8 py-5 flex items-center justify-between">
-
-      <Link
-        href="/"
-        className="text-3xl font-extrabold tracking-tight text-white hover:text-blue-400 transition-colors"
-      >
-
-        iLinq.Team
-
-      </Link>
-
-      <div className="hidden md:flex items-center gap-6 text-gray-300 text-sm font-medium">
+      <div className="max-w-7xl mx-auto px-6 lg:px-10 h-20 flex items-center justify-between">
 
         <Link
           href="/"
-          className="hover:text-white transition"
+          className="text-3xl font-extrabold tracking-tight"
         >
-
-          Home
-
+          iLinq<span className="text-blue-600">.Team</span>
         </Link>
 
-        <a
-          href="#features"
-          className="hover:text-white transition"
+        <div className="hidden md:flex items-center gap-8 ml-auto mr-8">
+
+          {links.map((link) => (
+            <Link
+              key={link.label}
+              href={link.href}
+              className="text-sm font-medium text-slate-600 hover:text-blue-600 transition"
+            >
+              {link.label}
+            </Link>
+          ))}
+
+        </div>
+
+        <div className="hidden md:flex items-center gap-5">
+
+          <Link
+            href="/login"
+            className="text-sm font-semibold text-slate-700 hover:text-blue-600"
+          >
+            Log in
+          </Link>
+
+          <Link
+            href="/signup"
+            className="rounded-full bg-blue-600 px-6 py-3 text-sm font-semibold text-white hover:bg-blue-700 transition"
+          >
+            Get Started
+          </Link>
+
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle navigation menu"
+          aria-expanded={menuOpen}
+          className="md:hidden text-3xl text-slate-900"
         >
+          {menuOpen ? "×" : "☰"}
+        </button>
 
-          Features
+      </div>
 
-        </a>
-
-        <a
-          href="#pricing"
-          className="hover:text-white transition"
-        >
-
-          Pricing
-
-        </a>
-
-        <Link
-          href="/login"
-          className="hover:text-white transition"
-        >
-
-          Login
-
-        </Link>
-
-        <Link
-          href="/signup"
-          className="hover:text-white transition"
-        >
-
-          Signup
-
-        </Link>
-
-        <Link
-          href="/admin"
-          className="hover:text-red-400 transition"
-        >
-          Admin
-        </Link>
-
-            </div>
-
-            {/* Mobile Menu Button */}
-      <button
-        onClick={() => setMenuOpen(!menuOpen)}
-        className="md:hidden text-white text-3xl"
-      >
-        ☰
-      </button>
-
-      {/* Mobile Dropdown Menu */}
       {menuOpen && (
-        <div className="absolute top-full left-0 w-full bg-black border-t border-gray-800 md:hidden">
-          <div className="flex flex-col p-6 space-y-4">
+        <div className="md:hidden border-t border-slate-200 bg-white px-6 py-6 flex flex-col gap-5">
 
-            <Link href="/" onClick={() => setMenuOpen(false)}>
-              Home
+          {links.map((link) => (
+            <Link
+              key={link.label}
+              href={link.href}
+              onClick={() => setMenuOpen(false)}
+              className="font-medium text-slate-700"
+            >
+              {link.label}
             </Link>
+          ))}
 
-            <a href="#features" onClick={() => setMenuOpen(false)}>
-              Features
-            </a>
+          <Link
+            href="/login"
+            onClick={() => setMenuOpen(false)}
+            className="font-medium text-slate-700"
+          >
+            Log in
+          </Link>
 
-            <a href="#pricing" onClick={() => setMenuOpen(false)}>
-              Pricing
-            </a>
+          <Link
+            href="/signup"
+            onClick={() => setMenuOpen(false)}
+            className="rounded-full bg-blue-600 px-6 py-3 text-center font-semibold text-white"
+          >
+            Get Started
+          </Link>
 
-            <Link href="/login" onClick={() => setMenuOpen(false)}>
-              Login
-            </Link>
-
-            <Link href="/signup" onClick={() => setMenuOpen(false)}>
-              Signup
-            </Link>
-
-            <Link href="/admin" onClick={() => setMenuOpen(false)}>
-              Admin
-            </Link>
-
-          </div>
         </div>
       )}
 
     </nav>
-      );
+  );
 }

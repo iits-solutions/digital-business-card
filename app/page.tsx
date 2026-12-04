@@ -1,690 +1,456 @@
-import BetaNotice from "./components/BetaNotice";
-
+import PremiumCardShowcase from "./components/PremiumCardShowcase";
+import SmoothScroll from "./components/SmoothScroll";
+import { QrCode, Nfc, Building2, Languages } from "lucide-react";
 import Link from "next/link";
-
 import Navbar from "./components/Navbar";
 
+import ProductShowcase from "./components/ProductShowcase";
+
+const features = [
+  {
+    icon: QrCode,
+    title: "QR Sharing",
+    description: "Instantly share your professional profile with a simple QR code scan.",
+  },
+  {
+    icon: Nfc,
+    title: "NFC Technology",
+    description: "Share your digital business card with a simple tap.",
+  },
+  {
+    icon: Building2,
+    title: "Company Profiles",
+    description: "Manage employee digital business cards professionally.",
+  },
+  {
+    icon: Languages,
+    title: "Multi-language",
+    description: "Connect across languages with English, Arabic, Urdu and more.",
+  },
+];
+
+const steps = [
+  {
+    title: "Create your profile",
+    description: "Build your professional digital business card with all your details.",
+  },
+  {
+    title: "Share instantly",
+    description: "Share your profile using QR codes or NFC technology.",
+  },
+  {
+    title: "Grow your network",
+    description: "Connect with clients, professionals and businesses effortlessly.",
+  },
+];
+
+const plans = [
+  {
+    name: "Free",
+    price: "$0",
+    period: "",
+    description: "Perfect for personal use.",
+    features: [
+      "Digital Profile",
+      "QR Code Sharing",
+      "Social Links",
+      "Basic Customization",
+      "Community Support",
+    ],
+    action: "Get Started",
+    href: "/signup",
+  },
+  {
+    name: "Professional",
+    price: "$4.99",
+    period: "/mo",
+    description: "Designed for growing businesses.",
+    features: [
+      "Everything in Free",
+      "NFC Card Support",
+      "Analytics",
+      "Custom Branding",
+      "Priority Support",
+    ],
+    action: "View Plan",
+    href: "/pricing",
+  },
+  {
+    name: "Business",
+    price: "$14.99",
+    period: "/mo",
+    description: "For business-oriented and VIP users.",
+    features: [
+      "Everything in Professional",
+      "Team Management",
+      "Multiple Profiles",
+      "Advanced Analytics",
+      "Premium Support",
+    ],
+    action: "View Plan",
+    href: "/pricing",
+  },
+  {
+    name: "Enterprise",
+    price: "Custom Quote",
+    period: "",
+    description: "Custom business solutions.",
+    features: [
+      "Team Dashboard",
+      "Employee Profiles",
+      "Custom NFC Cards",
+      "Dedicated Support",
+      "Volume Discounts",
+      "Custom Integrations",
+    ],
+    action: "Contact Sales",
+    href: "/contact",
+  },
+];
+
 export default function Home() {
-
   return (
-
-    <main className="min-h-screen bg-black text-white">
-
-    <BetaNotice />
-
+    <main className="min-h-screen bg-white text-slate-900">
+      
+      <SmoothScroll />
       <Navbar />
 
       {/* HERO */}
-      <section className="flex flex-col items-center justify-center text-center px-6 pt-4">
+      <section className="relative overflow-hidden bg-gradient-to-br from-white via-slate-50 to-blue-50">
+        <div className="max-w-7xl mx-auto px-6 lg:px-10 py-16 lg:py-24 grid lg:grid-cols-2 gap-12 items-center">
 
-        <h1 className="text-center leading-tight">
-  <span className="block text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold tracking-tight text-white">
-    Smart Digital Business Cards
-  </span>
+          <div>
+            <div className="inline-flex items-center gap-2 rounded-full bg-blue-100 text-blue-700 px-4 py-2 text-xs font-semibold tracking-wide">
+              <span className="w-2 h-2 rounded-full bg-blue-600" />
+              THE FUTURE OF NETWORKING
+            </div>
 
-  <span className="mt-2 block text-xl sm:text-2xl lg:text-3xl xl:text-4xl font-semibold tracking-wide text-gray-400">
-    Powered by NFC
-  </span>
-</h1>
+            <h1 className="mt-7 text-5xl sm:text-6xl xl:text-7xl font-extrabold tracking-tight leading-[1.08]">
+              Make every
+              <span className="block text-blue-600">
+                connection
+              </span>
+              count.
+            </h1>
 
-        <p className="mt-6 max-w-3xl px-4 text-base sm:text-lg lg:text-xl leading-relaxed text-gray-400">
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-600">
+              Your professional identity, reimagined.
+              Create a smart digital business card and
+              connect instantly through NFC and QR technology.
+            </p>
 
-          Create professional digital profiles, share instantly with QR & NFC,
-          and grow your business identity with iLinq.
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Link
+                href="/signup"
+                className="rounded-full bg-blue-600 px-7 py-4 font-semibold text-white hover:bg-blue-700 transition"
+              >
+                Get Started Free →
+              </Link>
 
-        </p>
+              <Link
+                href="/#features"
+                className="rounded-full border border-slate-300 bg-white px-7 py-4 font-semibold text-slate-800 hover:border-blue-600 transition"
+              >
+                Explore Features
+              </Link>
+            </div>
 
-        
+            <div className="mt-8 flex flex-wrap gap-x-5 gap-y-3 text-sm font-medium text-slate-600">
+              <span>✓ Digital Business Cards</span>
+              <span>✓ NFC Sharing</span>
+              <span>✓ QR Technology</span>
+            </div>
+          </div>
 
+          <div className="min-w-0">
+            <ProductShowcase />
+          </div>
+
+        </div>
       </section>
 
-{/* PRODUCT DEMO */}
-<section className="px-6 py-8 bg-black">
-
-  <div className="max-w-8xl mx-auto text-center">
-
-    <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight">
-      iLinq.Team in Action
-    </h2>
-
-        <div className="max-w-7xl mx-auto overflow-hidden rounded-3xl border border-gray-800 shadow-2xl">
-
-      <video
-        className="w-full h-auto"
-        autoPlay
-        muted
-        loop
-        playsInline
-        controls
-      >
-        <source
-          src="/videos/ilinq-demo.mp4"
-          type="video/mp4"
-        />
-
-        Your browser does not support the video tag.
-
-      </video>
-
-    </div>
-
-<p className="text-gray-400 text-xl max-w-3xl mx-auto mt-4 mb-8">
-      Experience how easily you can share your digital business card using
-      QR Code, NFC Card, or Phone-to-Phone technology.
-    </p>
-
-<div className="flex justify-center gap-6 mt-10">
-
-          {/* FIXED BUTTON */}
-          <Link
-            href="/signup"
-            className="bg-white text-black px-6 py-3 rounded-xl font-semibold hover:bg-gray-200 transition"
-          >
-
-            Get Started
-
-          </Link>
-
-          <a
-            href="#features"
-            className="border border-gray-700 px-6 py-3 rounded-xl hover:border-gray-500 transition"
-          >
-
-            Learn More
-
-          </a>
-
-        </div>
-
-  </div>
-
-</section>
-
       {/* FEATURES */}
+      <PremiumCardShowcase />
+
       <section
         id="features"
-        className="px-6 pt-16 pb-8 max-w-7xl mx-auto"
+        className="scroll-mt-24 max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-24"
       >
-
-        <div className="text-center mb-8">
-
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
-
-            Everything You Need
-
-          </h2>
-
-          <p className="text-gray-400 text-xl">
-
-            Powerful tools to build your professional digital identity.
-
+        <div className="max-w-2xl mb-12">
+          <p className="text-sm font-bold tracking-widest text-blue-600 uppercase">
+            Built for modern professionals
           </p>
 
+          <h2 className="mt-4 text-4xl lg:text-5xl font-bold tracking-tight">
+            Everything you need to connect.
+          </h2>
+
+          <p className="mt-4 text-lg text-slate-600">
+            Powerful tools to build and share your professional digital identity.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {features.map((feature) => (
+            <article
+              key={feature.title}
+              className="group rounded-3xl border border-slate-200 bg-white p-7 hover:border-blue-300 hover:shadow-lg transition"
+            >
+              <div className="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-lg">
+                <feature.icon size={26} strokeWidth={1.8} aria-hidden="true" />
+              </div>
 
-          <div className="border border-gray-800 rounded-2xl p-8 bg-gray-950">
+              <h3 className="mt-6 text-xl font-bold">
+                {feature.title}
+              </h3>
 
-            <h3 className="text-2xl font-semibold mb-4">
-
-              QR Sharing
-
-            </h3>
-
-            <p className="text-gray-400">
-
-              Instantly share your profile using dynamic QR codes.
-
-            </p>
-
-          </div>
-
-          <div className="border border-gray-800 rounded-2xl p-8 bg-gray-950">
-
-            <h3 className="text-2xl font-semibold mb-4">
-
-              NFC Technology
-
-            </h3>
-
-            <p className="text-gray-400">
-
-              Share profiles with a simple NFC tap experience.
-
-            </p>
-
-          </div>
-
-          <div className="border border-gray-800 rounded-2xl p-8 bg-gray-950">
-
-            <h3 className="text-2xl font-semibold mb-4">
-
-              Company Profiles
-
-            </h3>
-
-            <p className="text-gray-400">
-
-              Manage employee digital business cards professionally.
-
-            </p>
-
-          </div>
-
-          <div className="border border-gray-800 rounded-2xl p-8 bg-gray-950">
-
-            <h3 className="text-2xl font-semibold mb-4">
-
-              Multi-language
-
-            </h3>
-
-            <p className="text-gray-400">
-
-              Support for English, Arabic, Urdu and more.
-
-            </p>
-
-          </div>
-
+              <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                {feature.description}
+              </p>
+            </article>
+          ))}
         </div>
-
       </section>
 
       {/* HOW IT WORKS */}
-      <section className="px-6 pt-8 pb-10 bg-gray-950">
+      <section className="bg-slate-950 text-white py-20 lg:py-24">
+        <div className="max-w-7xl mx-auto px-6 lg:px-10">
+          <p className="text-center text-sm font-bold tracking-widest text-blue-400 uppercase">
+            Simple by design
+          </p>
 
-        <div className="max-w-7xl mx-auto">
+          <h2 className="mt-4 text-center text-4xl lg:text-5xl font-bold tracking-tight">
+            Three steps. Endless connections.
+          </h2>
 
-          <div className="text-center mb-20">
+          <div className="mt-14 grid md:grid-cols-3 gap-6">
+            {steps.map((step, index) => (
+              <article
+                key={step.title}
+                className="rounded-3xl border border-slate-700 bg-slate-900 p-8"
+              >
+                <div className="text-5xl font-bold text-blue-400">
+                  0{index + 1}
+                </div>
 
-            <h2 className="text-5xl font-bold mb-6">
+                <h3 className="mt-6 text-2xl font-bold">
+                  {step.title}
+                </h3>
 
-              How iLinq Works
-
-            </h2>
-
-            <p className="text-gray-400 text-xl">
-
-              Build and share your digital identity in seconds.
-
-            </p>
-
+                <p className="mt-4 leading-relaxed text-slate-300">
+                  {step.description}
+                </p>
+              </article>
+            ))}
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-
-            <div className="text-center">
-
-              <div className="w-20 h-20 rounded-full bg-white text-black flex items-center justify-center text-3xl font-bold mx-auto mb-6">
-
-                1
-
-              </div>
-
-              <h3 className="text-2xl font-semibold mb-4">
-
-                Create Profile
-
-              </h3>
-
-              <p className="text-gray-400">
-
-                Build your professional digital business card with all your details.
-
-              </p>
-
-            </div>
-
-            <div className="text-center">
-
-              <div className="w-20 h-20 rounded-full bg-white text-black flex items-center justify-center text-3xl font-bold mx-auto mb-6">
-
-                2
-
-              </div>
-
-              <h3 className="text-2xl font-semibold mb-4">
-
-                Share Instantly
-
-              </h3>
-
-              <p className="text-gray-400">
-
-                Share your profile using QR codes or NFC technology.
-
-              </p>
-
-            </div>
-
-            <div className="text-center">
-
-              <div className="w-20 h-20 rounded-full bg-white text-black flex items-center justify-center text-3xl font-bold mx-auto mb-6">
-
-                3
-
-              </div>
-
-              <h3 className="text-2xl font-semibold mb-4">
-
-                Grow Network
-
-              </h3>
-
-              <p className="text-gray-400">
-
-                Connect with clients, professionals and businesses effortlessly.
-
-              </p>
-
-            </div>
-
-          </div>
-
         </div>
-
       </section>
 
-      {/* Pricing */}
-<section
-  id="pricing"
-  className="py-10 px-4 bg-black"
->
-
-  <div className="max-w-7xl mx-auto">
-
-    {/* Heading */}
-    <div className="text-center mb-12">
-
-      <h2 className="text-5xl font-bold text-center mb-6">
-  Pricing Plans
-</h2>
-
-<p className="text-center text-gray-400 mb-16">
-  Choose the plan that best fits your networking needs.
-</p>
-
-    </div>
-
-    {/* Cards */}
-    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
-
-      {/* Free */}
-      <div className="bg-[#081028] border border-white/10 rounded-3xl p-10 flex flex-col h-full transition duration-300 hover:border-blue-500 hover:-translate-y-2 hover:shadow-2xl">
-
-        <h3 className="text-lg font-bold mb-2">
-
-          🎁 Free
-
-        </h3>
-
-        <p className="text-gray-400 text-sm mb-4">
-
-          Perfect for personal use.
-
-        </p>
-
-        <h4 className="text-5xl font-extrabold mb-6">
-
-          $0
-
-        </h4>
-
-        <ul className="space-y-1 flex-1 text-sm text-gray-300 mb-8">
-
-          <li>✓ Digital Profile</li>
-          <li>✓ QR Code Sharing</li>
-          <li>✓ Social Links</li>
-          <li>✓ Basic Customization</li>
-          <li>✓ Community Support</li>
-
-        </ul>
-
-        
-        <button className="mt-auto w-full border border-white/10 hover:bg-white hover:text-black transition py-3 rounded-xl text-sm font-semibold">
-
-          Get Started
-
-        </button>
-
-      </div>
-
-      {/* Professional */}
-      <div className="relative bg-white text-black rounded-3xl p-10 flex flex-col h-full shadow-2xl border-2 border-blue-500 xl:scale-105">
-
-        <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-blue-600 text-white text-xs font-bold px-5 py-2 rounded-full shadow-lg">
-  ⭐ MOST POPULAR
-</div>
-
-        <h3 className="text-lg font-bold mb-2">
-
-          🏢 Professional
-
-        </h3>
-
-        <p className="text-gray-600 text-sm mb-4">
-
-          Designed for growing businesses.
-
-        </p>
-
-        <h4 className="text-5xl font-extrabold mb-6">
-
-          $4.99
-          <span className="text-xs text-gray-500">
-
-            /mo
-
-          </span>
-
-        </h4>
-
-        <ul className="space-y-1 flex-1 text-sm mb-8">
-
-          <li>✓ Everything in Free</li>
-          <li>✓ NFC Card Support</li>
-          <li>✓ Analytics</li>
-          <li>✓ Custom Branding</li>
-          <li>✓ Priority Support</li>
-
-        </ul>
-
-        <button className="w-full bg-black text-white hover:bg-gray-800 transition py-2 rounded-xl text-sm">
-
-          Upgrade
-
-        </button>
-
-      </div>
-
-      {/* Business */}
-      <div className="bg-[#081028] border border-white/10 rounded-3xl p-10 flex flex-col h-full transition duration-300 hover:border-blue-500 hover:-translate-y-2 hover:shadow-2xl">
-
-        <h3 className="text-lg font-bold mb-2">
-
-          💼 Executive
-
-        </h3>
-
-        <p className="text-gray-400 text-sm mb-4">
-
-          Best for business-oriented and VIP users.
-
-        </p>
-
-        <h4 className="text-5xl font-extrabold mb-6">
-
-          $11.99
-          <span className="text-xs text-gray-400">
-
-            /mo
-
-          </span>
-
-        </h4>
-
-        <ul className="space-y-1 flex-1 text-sm text-gray-300 mb-8">
-
-          <li>✓ Everything in Professional</li> 
-          <li>✓ Team Management</li>
-          <li>✓ Multiple Profiles</li>
-          <li>✓ Advanced Analytics</li>
-          <li>✓ Premium Support</li>
-
-        </ul>
-
-        <button className="mt-auto w-full border border-white/10 hover:bg-white hover:text-black transition py-3 rounded-xl text-sm font-semibold">
-
-          Upgrade
-
-        </button>
-
-      </div>
-
-      {/* Enterprise */}
-<div className="bg-[#081028] border border-white/10 rounded-3xl p-10 flex flex-col h-full transition duration-300 hover:border-blue-500 hover:-translate-y-2 hover:shadow-2xl">
-
-  <h3 className="text-lg font-bold mb-2">
-    🌍 Enterprise
-  </h3>
-
-  <p className="text-gray-400 text-sm mb-4">
-    Custom business solutions.
-  </p>
-
-  <h4 className="text-2xl font-bold mb-4">
-    Custom Quote
-  </h4>
-
-  <ul className="space-y-1 flex-1 text-sm text-gray-300 mb-8">
-
-    <li>✓ Team Dashboard</li>
-    <li>✓ Employee Profiles</li>
-    <li>✓ Custom NFC Cards</li>
-    <li>✓ Dedicated Support</li>
-    <li>✓ Volume Discounts</li>
-    <li>✓ Custom Integrations</li>
-
-  </ul>
-
-  <button className="mt-auto w-full border border-white/10 hover:bg-white hover:text-black transition py-3 rounded-xl text-sm font-semibold">
-    Contact Sales
-  </button>
-
-</div>
-
-    </div>
-
-  </div>
-
-</section>
-
-{/* NFC Pricing */}
-<section className="pt-2 pb-6 px-4 bg-black">
-  <div className="max-w-6xl mx-auto">
-
-    <div className="bg-blue-950 border border-blue-800 rounded-xl p-8">
-
-      <h3 className="text-3xl font-bold text-center mb-8">
-        NFC Card Pricing
-      </h3>
-
-      <div className="grid md:grid-cols-3 gap-6 text-center">
-
-        <div>
-          <h4 className="font-semibold mb-2">
-            Basic NFC Card
-          </h4>
-
-          <p className="text-2xl font-bold">
-            Starting at $7.5
-          </p>
+      {/* SUBSCRIPTION PRICING */}
+      <section
+        id="pricing"
+        className="scroll-mt-24 bg-slate-50 py-20 lg:py-24"
+      >
+        <div className="max-w-7xl mx-auto px-6 lg:px-10">
+          <div className="text-center max-w-2xl mx-auto">
+            <p className="text-sm font-bold tracking-widest text-blue-600 uppercase">
+              Flexible pricing
+            </p>
+
+            <h2 className="mt-4 text-4xl lg:text-5xl font-bold tracking-tight">
+              A plan for every ambition.
+            </h2>
+
+            <p className="mt-4 text-lg text-slate-600">
+              Choose the plan that best fits your networking needs.
+            </p>
+          </div>
+
+          <div className="mt-14 grid sm:grid-cols-2 xl:grid-cols-4 gap-5">
+            {plans.map((plan) => {
+              const popular = plan.name === "Professional";
+
+              return (
+                <article
+                  key={plan.name}
+                  className={`relative rounded-3xl p-7 flex flex-col border ${
+                    popular
+                      ? "bg-blue-600 text-white border-blue-600 shadow-xl"
+                      : "bg-white text-slate-900 border-slate-200"
+                  }`}
+                >
+                  <div className="h-7">
+                    {popular && (
+                      <span className="rounded-full bg-white/20 px-3 py-1 text-xs font-semibold">
+                        MOST POPULAR
+                      </span>
+                    )}
+                  </div>
+
+                  <h3 className="mt-4 text-xl font-bold">
+                    {plan.name}
+                  </h3>
+
+                  <p className={`mt-3 text-sm min-h-12 ${
+                    popular ? "text-blue-100" : "text-slate-600"
+                  }`}>
+                    {plan.description}
+                  </p>
+
+                  <div className="mt-5 min-h-14 flex items-baseline gap-1">
+                    <span className={
+                      plan.name === "Enterprise"
+                        ? "text-2xl font-bold"
+                        : "text-4xl font-extrabold tracking-tight"
+                    }>
+                      {plan.price}
+                    </span>
+
+                    <span className="text-sm">
+                      {plan.period}
+                    </span>
+                  </div>
+
+                  <div className={`my-6 border-t ${
+                    popular ? "border-white/25" : "border-slate-200"
+                  }`} />
+
+                  <ul className="space-y-4 text-sm flex-1">
+                    {plan.features.map((feature) => (
+                      <li key={feature} className="flex gap-3">
+                        <span className={
+                          popular ? "text-white" : "text-blue-600"
+                        }>
+                          ✓
+                        </span>
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <Link
+                    href={plan.href}
+                    className={`mt-8 block rounded-full py-3 px-4 text-center font-semibold text-sm transition ${
+                      popular
+                        ? "bg-white text-blue-700 hover:bg-blue-50"
+                        : "bg-slate-900 text-white hover:bg-blue-600"
+                    }`}
+                  >
+                    {plan.action}
+                  </Link>
+                </article>
+              );
+            })}
+          </div>
         </div>
+      </section>
 
-        <div>
-          <h4 className="font-semibold mb-2">
-            Premium NFC Card
-          </h4>
+      {/* NFC CARDS */}
+      <section className="max-w-7xl mx-auto px-6 lg:px-10 py-20">
+        <div className="rounded-[2rem] bg-blue-50 border border-blue-100 p-8 lg:p-12">
 
-          <p className="text-2xl font-bold">
-            Starting at $19.99
+          <p className="text-sm font-bold tracking-widest text-blue-600 uppercase">
+            Physical meets digital
           </p>
+
+          <h2 className="mt-4 text-4xl font-bold tracking-tight">
+            NFC Business Cards
+          </h2>
+
+          <div className="mt-10 grid md:grid-cols-3 gap-5">
+            <div className="rounded-2xl bg-white p-6">
+              <h3 className="font-semibold">Basic NFC Card</h3>
+              <p className="mt-3 text-sm text-slate-600">Starting at</p>
+              <p className="text-3xl font-bold">$9.99</p>
+            </div>
+
+            <div className="rounded-2xl bg-white p-6">
+              <h3 className="font-semibold">Premium NFC Card</h3>
+              <p className="mt-3 text-sm text-slate-600">Starting at</p>
+              <p className="text-3xl font-bold">$19.99</p>
+            </div>
+
+            <div className="rounded-2xl bg-white p-6">
+              <h3 className="font-semibold">Custom Business Cards</h3>
+              <Link
+                href="/contact"
+                className="inline-block mt-5 font-bold text-blue-600 hover:underline"
+              >
+                Contact Us →
+              </Link>
+            </div>
+          </div>
         </div>
+      </section>
 
-        <div>
-          <h4 className="font-semibold mb-2">
-            Custom Business Cards
-          </h4>
+      {/* FINAL CTA */}
+      <section className="px-6 py-16 bg-blue-600 text-white text-center">
+        <h2 className="text-4xl lg:text-5xl font-bold tracking-tight">
+          Your next connection starts here.
+        </h2>
 
-          <p className="text-2xl font-bold">
-            Contact Us
-          </p>
-        </div>
-
-      </div>
-
-    </div>
-
-  </div>
-</section>
-
-     {/* FOOTER */}
-<footer className="border-t border-gray-800 bg-black px-6 py-16">
-
-  <div className="max-w-7xl mx-auto">
-
-    {/* Footer Grid */}
-    <div className="grid grid-cols-2 md:grid-cols-4 gap-12 justify-items-center text-center">
-
-      {/* Brand */}
-      <div>
-
-        <h3 className="text-2xl font-bold mb-4">
-
-          ilinq.team
-
-        </h3>
-
-        <p className="text-gray-400 text-sm leading-relaxed max-w-[220px]">
-
-          Smart digital business cards powered by NFC and QR technology.
-
+        <p className="mt-5 text-blue-100 text-lg">
+          Create your professional digital identity with iLinq.Team.
         </p>
 
-      </div>
+        <Link
+          href="/signup"
+          className="inline-block mt-8 rounded-full bg-white text-blue-700 px-8 py-4 font-bold hover:bg-blue-50 transition"
+        >
+          Get Started Free →
+        </Link>
+      </section>
 
-      {/* Product */}
-      <div>
+      {/* FOOTER */}
+      <footer className="bg-slate-950 text-white px-6 lg:px-10 py-16">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-10">
 
-        <h4 className="text-lg font-semibold mb-4">
+            <div className="col-span-2 lg:col-span-1">
+              <Link href="/" className="text-3xl font-extrabold">
+                iLinq<span className="text-blue-400">.Team</span>
+              </Link>
 
-          Product
+              <p className="mt-5 text-sm leading-relaxed text-slate-400">
+                Smart digital business cards powered by NFC and QR technology.
+              </p>
+            </div>
 
-        </h4>
+            <div>
+              <h3 className="font-bold mb-5">Product</h3>
+              <div className="flex flex-col gap-3 text-sm text-slate-400">
+                <Link href="/#features">Features</Link>
+                <Link href="/pricing">Pricing</Link>
+                <Link href="/signup">Get Started</Link>
+                <Link href="/login">Log in</Link>
+              </div>
+            </div>
 
-        <ul className="space-y-2 text-gray-400 text-sm">
+            <div>
+              <h3 className="font-bold mb-5">Company</h3>
+              <div className="flex flex-col gap-3 text-sm text-slate-400">
+                <Link href="/about">About</Link>
+                <Link href="/contact">Contact</Link>
+                <Link href="/support">Support</Link>
+              </div>
+            </div>
 
-          <li>
-            <a
-              href="#features"
-              className="hover:text-white transition"
-            >
-              Features
-            </a>
-          </li>
-<li>
-  <Link
-    href="/pricing"
-    className="hover:text-white transition"
-  >
-    Pricing
-  </Link>
-</li>
+            <div>
+              <h3 className="font-bold mb-5">Legal</h3>
+              <div className="flex flex-col gap-3 text-sm text-slate-400">
+                <Link href="/privacy-policy">Privacy Policy</Link>
+                <Link href="/terms-of-service">Terms of Service</Link>
+              </div>
+            </div>
 
-          <li>
-            <a
-              href="#"
-              className="hover:text-white transition"
-            >
-              Themes
-            </a>
-          </li>
+          </div>
 
-        </ul>
-
-      </div>
-
-      {/* Company */}
-      <div>
-
-        <h4 className="text-lg font-semibold mb-4">
-
-          Company
-
-        </h4>
-
-        <ul className="space-y-2 text-gray-400 text-sm">
-
-          <li>
-            <a
-  href="/about"
-  className="hover:text-white transition"
->
-  About
-</a>
-          </li>
-
-          <li>
-            <a
-              href="/contact"
-              className="hover:text-white transition"
-            >
-              Contact
-            </a>
-          </li>
-
-          <li>
-  <Link
-    href="/support"
-    className="hover:text-white transition"
-  >
-    Support
-  </Link>
-</li>
-
-        </ul>
-
-      </div>
-
-      {/* Legal */}
-      <div>
-
-        <h4 className="text-lg font-semibold mb-4">
-
-          Legal
-
-        </h4>
-
-        <ul className="space-y-2 text-gray-400 text-sm">
-
-          <li>
-            <Link
-  href="/privacy-policy"
-  className="hover:text-white transition"
->
-  Privacy Policy
-</Link>
-          </li>
-
-          <li>
-  <Link
-    href="/terms-of-service"
-    className="hover:text-white transition"
-  >
-    Terms of Service
-  </Link>
-</li>
-
-        </ul>
-
-      </div>
-
-    </div>
-
-    {/* Bottom */}
-    <div className="border-t border-gray-800 mt-14 pt-6 text-center text-gray-500 text-sm">
-
-          {/* © 2026 ilinq.team (Imran IT Solutions) — All rights reserved. */}
-      © {new Date().getFullYear()} ilinq.team (Imran IT Solutons)— All rights reserved.
-
-    </div>
-
-  </div>
-
-</footer>
-
+          <div className="mt-14 pt-6 border-t border-slate-800 text-sm text-slate-400">
+            © {new Date().getFullYear()} iLinq.Team
+            (Imran IT Solutions) — All rights reserved.
+          </div>
+        </div>
+      </footer>
     </main>
   );
 }
