@@ -1,3 +1,7 @@
+import FAQMarketing from "./components/FAQMarketing";
+import SharingMarketing from "./components/SharingMarketing";
+import IdentityMarketing from "./components/IdentityMarketing";
+import LifestyleMarketing from "./components/LifestyleMarketing";
 import PremiumCardShowcase from "./components/PremiumCardShowcase";
 import SmoothScroll from "./components/SmoothScroll";
 import { QrCode, Nfc, Building2, Languages } from "lucide-react";
@@ -170,6 +174,12 @@ export default function Home() {
       </section>
 
       {/* FEATURES */}
+      <LifestyleMarketing />
+
+      <IdentityMarketing />
+
+      <SharingMarketing />
+
       <PremiumCardShowcase />
 
       <section
@@ -382,6 +392,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <FAQMarketing />
 
       {/* FINAL CTA */}
       <section className="px-6 py-16 bg-blue-600 text-white text-center">
