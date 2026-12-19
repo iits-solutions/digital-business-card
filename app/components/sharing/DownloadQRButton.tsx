@@ -1,5 +1,7 @@
 "use client";
 
+import { Download } from "lucide-react";
+
 import { toPng } from "html-to-image";
 
 type DownloadQRButtonProps = {
@@ -19,7 +21,7 @@ export default function DownloadQRButton({
       return;
     }
 
-    const dataUrl = await toPng(element);
+    const dataUrl = await toPng(element, { pixelRatio: 4, backgroundColor: "#ffffff" });
 
     const link = document.createElement("a");
     link.download = `${fileName}.png`;
@@ -30,8 +32,9 @@ export default function DownloadQRButton({
   return (
     <button
       onClick={download}
-      className="rounded-lg bg-blue-600 hover:bg-blue-700 px-4 py-2"
+      className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-blue-600"
     >
+      <Download size={16} className="text-white" aria-hidden="true" />
       Download QR
     </button>
   );

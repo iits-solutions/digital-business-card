@@ -102,103 +102,114 @@ export default function LeadCaptureForm({
 
   };
 
+  
   return (
+    <div className="rounded-2xl border border-blue-100 bg-blue-50/50 p-5 text-slate-900">
 
-    <div className="bg-[#081028] border border-white/10 rounded-3xl p-8 mt-10">
+      <div className="mb-5">
+        <p className="text-[10px] font-bold uppercase tracking-widest text-blue-600">
+          Let's Connect
+        </p>
 
-      <h2 className="text-3xl font-bold mb-2">
+        <h2 className="mt-2 text-xl font-bold">
+          Share Your Contact
+        </h2>
 
-        Share Your Contact
-
-      </h2>
-
-      <p className="text-gray-400 mb-8">
-
-        Leave your details and connect instantly.
-
-      </p>
+        <p className="mt-2 text-sm leading-relaxed text-slate-500">
+          Great connections start with an introduction.
+          Share your details to stay in touch.
+        </p>
+      </div>
 
       <form
         onSubmit={handleLeadSubmit}
-        className="space-y-5"
+        className="space-y-4"
       >
 
-        <input
-          type="text"
-          placeholder="Your Name"
-          value={leadData.name}
-          onChange={(e) =>
-            setLeadData({
-              ...leadData,
-              name: e.target.value,
-            })
-          }
-          required
-          className="w-full bg-black border border-white/10 rounded-2xl px-5 py-4 outline-none"
-        />
+        {[
+          {
+            key: "name",
+            label: "Full Name",
+            placeholder: "Enter your full name",
+            type: "text",
+            autoComplete: "name",
+            required: true,
+          },
+          {
+            key: "email",
+            label: "Email Address",
+            placeholder: "you@example.com",
+            type: "email",
+            autoComplete: "email",
+            required: true,
+          },
+          {
+            key: "phone",
+            label: "Phone Number",
+            placeholder: "Enter your phone number",
+            type: "tel",
+            autoComplete: "tel",
+            required: false,
+          },
+          {
+            key: "company",
+            label: "Company",
+            placeholder: "Enter your company name",
+            type: "text",
+            autoComplete: "organization",
+            required: false,
+          },
+        ].map((field) => (
+          <label key={field.key} className="block">
 
-        <input
-          type="email"
-          placeholder="Your Email"
-          value={leadData.email}
-          onChange={(e) =>
-            setLeadData({
-              ...leadData,
-              email: e.target.value,
-            })
-          }
-          required
-          className="w-full bg-black border border-white/10 rounded-2xl px-5 py-4 outline-none"
-        />
+            <span className="mb-2 block text-xs font-semibold text-slate-700">
+              {field.label}
+              {field.required && (
+                <span className="ml-1 text-blue-600">*</span>
+              )}
+            </span>
 
-        <input
-          type="text"
-          placeholder="Phone Number"
-          value={leadData.phone}
-          onChange={(e) =>
-            setLeadData({
-              ...leadData,
-              phone: e.target.value,
-            })
-          }
-          className="w-full bg-black border border-white/10 rounded-2xl px-5 py-4 outline-none"
-        />
+            <input
+              type={field.type}
+              autoComplete={field.autoComplete}
+              placeholder={field.placeholder}
+              required={field.required}
+              disabled={loading}
+              value={leadData[field.key as keyof typeof leadData]}
+              onChange={(e) =>
+                setLeadData({
+                  ...leadData,
+                  [field.key]: e.target.value,
+                })
+              }
+              className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 disabled:opacity-60"
+            />
 
-        <input
-          type="text"
-          placeholder="Company"
-          value={leadData.company}
-          onChange={(e) =>
-            setLeadData({
-              ...leadData,
-              company: e.target.value,
-            })
-          }
-          className="w-full bg-black border border-white/10 rounded-2xl px-5 py-4 outline-none"
-        />
+          </label>
+        ))}
+
+        <p className="text-xs leading-relaxed text-slate-500">
+          Your submitted contact details will be shared
+          with the owner of this digital card.
+        </p>
 
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-blue-600 hover:bg-blue-700 transition rounded-2xl py-4 font-semibold text-lg disabled:opacity-50"
+          className="w-full rounded-xl bg-blue-600 px-4 py-3.5 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:opacity-50"
         >
-
-          {loading
-            ? "Submitting..."
-            : "Submit Contact"}
-
+          {loading ? "Submitting..." : "Share My Contact"}
         </button>
 
       </form>
 
       {message && (
-
-        <div className="mt-5 text-lg">
-
+        <div
+          role="status"
+          className="mt-4 rounded-xl border border-slate-200 bg-white p-3 text-sm text-slate-700"
+        >
           {message}
-
         </div>
-
       )}
 
     </div>

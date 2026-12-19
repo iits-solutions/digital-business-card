@@ -15,8 +15,8 @@ export default async function PublicProfile({
     },
   });
 
-console.log("Public Slug:", slug);
-console.log("Business Profile:", profile);
+
+
 
   if (!profile) {
     return (
@@ -38,8 +38,8 @@ console.log("Business Profile:", profile);
   templates[
     profile.templateId as keyof typeof templates
   ] || templates["compact-mobile-card"];
-    console.log("Slug:", slug);
-console.log("Template ID:", profile.templateId);
+    
+
  return (
   <Template
     profile={profile}

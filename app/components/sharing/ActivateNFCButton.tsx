@@ -28,7 +28,7 @@ export default function ActivateNFCButton({
   return (
     <button
       onClick={handleActivate}
-      className="rounded-lg bg-blue-600 hover:bg-blue-700 px-4 py-2"
+      className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
     >
       Activate on NFC
     </button>

@@ -1,5 +1,7 @@
 "use client";
 
+import { Printer } from "lucide-react";
+
 type PrintQRButtonProps = {
   elementId: string;
 };
@@ -52,8 +54,9 @@ export default function PrintQRButton({
   return (
     <button
       onClick={handlePrint}
-      className="rounded-lg bg-slate-700 hover:bg-slate-600 px-4 py-2"
+      className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-blue-600"
     >
+      <Printer size={16} className="text-blue-600" aria-hidden="true" />
       Print QR
     </button>
   );

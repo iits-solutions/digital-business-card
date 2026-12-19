@@ -40,21 +40,58 @@ export async function POST(
       );
     }
 
-    if (user.nfcCards.length === 0) {
+    const profile = await prisma.businessProfile.findFirst({
+      where: { id, userId: user.id },
+      select: { id: true },
+    });
+
+    if (!profile) {
       return NextResponse.json(
-        { error: "No NFC card assigned." },
+        { error: "Profile not found or access denied." },
         { status: 404 }
       );
     }
 
-    await prisma.nfcCard.update({
+    const eligibleCards = user.nfcCards.filter(
+      (card) =>
+        card.status === "ACTIVE" &&
+        (!card.expiresAt || card.expiresAt > new Date())
+    );
+
+    if (eligibleCards.length !== 1) {
+      return NextResponse.json(
+        {
+          error: eligibleCards.length === 0
+            ? "No eligible active NFC card."
+            : "Multiple NFC cards found. Select a card first.",
+        },
+        { status: 409 }
+      );
+    }
+
+    const card = eligibleCards[0];
+
+    const updated = await prisma.nfcCard.updateMany({
       where: {
-        id: user.nfcCards[0].id,
+        id: card.id,
+        userId: user.id,
+        status: "ACTIVE",
+        OR: [
+          { expiresAt: null },
+          { expiresAt: { gt: new Date() } },
+        ],
       },
       data: {
-        activeBusinessProfileId: id,
+        activeBusinessProfileId: profile.id,
       },
     });
+
+    if (updated.count !== 1) {
+      return NextResponse.json(
+        { error: "NFC card is no longer available." },
+        { status: 409 }
+      );
+    }
 
     return NextResponse.json({
       success: true,

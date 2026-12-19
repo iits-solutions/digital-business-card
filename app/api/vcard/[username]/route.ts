@@ -24,9 +24,7 @@ export async function GET(
 
       },
 
-      include: {
-        user: true,
-      },
+      
 
     });
 
@@ -49,7 +47,6 @@ FN:${profile.fullName || ""}
 ORG:${profile.company || ""}
 TITLE:${profile.jobTitle || ""}
 TEL:${profile.phone || ""}
-EMAIL:${profile.user?.email || ""}
 END:VCARD`;
 
   return new Response(vcf, {

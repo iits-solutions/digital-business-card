@@ -6,12 +6,19 @@ async function updateProfessionalProfile(
 ) {
   "use server";
 
-  const id = String(formData.get("id"));
+  const id = String(formData.get("id") || "");
+  const userId = await getCurrentUserId();
+
+  const existing = await prisma.businessProfile.findFirst({
+    where: { id, userId },
+  });
+
+  if (!existing) {
+    throw new Error("Profile not found or access denied");
+  }
 
   await prisma.businessProfile.update({
-    where: {
-      id,
-    },
+    where: { id, userId },
     data: {
       firstName: String(formData.get("firstName")),
       middleName:
@@ -93,214 +100,341 @@ blogger:
 
       twitter:
         String(formData.get("twitter")) || null,
-      profileImage:
-        String(formData.get("profileImageUrl")) || null,
+      profileImage: String(formData.get("profileImageUrl") || "") || existing.profileImage,
 
-      companyLogo:
-        String(formData.get("companyLogoUrl")) || null,
+      companyLogo: String(formData.get("companyLogoUrl") || "") || existing.companyLogo,
 
-      backgroundImage:
-        String(formData.get("backgroundImageUrl")) || null,  
+      backgroundImage: String(formData.get("backgroundImageUrl") || "") || existing.backgroundImage,  
     },
   });
 
   redirect("/dashboard/business-profiles");
 }
+import Link from "next/link";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
+import type { ReactNode } from "react";
+import {
+  ArrowLeft,
+  Eye,
+  User,
+  Briefcase,
+  ContactRound,
+  Image as ImageIcon,
+  FileText,
+  Globe,
+  Save,
+} from "lucide-react";
+
+async function getCurrentUserId() {
+  const session = await getServerSession(authOptions);
+
+  if (!session?.user?.email) {
+    redirect("/login");
+  }
+
+  const user = await prisma.user.findUnique({
+    where: { email: session.user.email },
+    select: { id: true },
+  });
+
+  if (!user) {
+    redirect("/login");
+  }
+
+  return user.id;
+}
+
+
+const inputClass =
+  "w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10";
+
+function Field({
+  name,
+  label,
+  value,
+  type = "text",
+  required = false,
+}: {
+  name: string;
+  label: string;
+  value?: string | null;
+  type?: string;
+  required?: boolean;
+}) {
+  return (
+    <div className="space-y-2">
+      <label htmlFor={name} className="block text-sm font-semibold text-slate-700">
+        {label}
+        {required && <span className="ml-1 text-blue-600">*</span>}
+      </label>
+
+      <input
+        id={name}
+        name={name}
+        type={type}
+        defaultValue={value ?? ""}
+        placeholder={label}
+        required={required}
+        className={inputClass}
+      />
+    </div>
+  );
+}
+
+function Panel({
+  title,
+  description,
+  icon,
+  children,
+}: {
+  title: string;
+  description: string;
+  icon: ReactNode;
+  children: ReactNode;
+}) {
+  return (
+    <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-8">
+      <div className="mb-6 flex items-center gap-4">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+          {icon}
+        </div>
+        <div>
+          <h2 className="text-lg font-bold text-slate-900">{title}</h2>
+          <p className="mt-1 text-sm text-slate-500">{description}</p>
+        </div>
+      </div>
+
+      {children}
+    </section>
+  );
+}
+
 export default async function ProfileEditor({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
+  const userId = await getCurrentUserId();
 
-  const profile =
-    await prisma.businessProfile.findFirst({
-      where: {
-        id,
-      },
-    });
+  const profile = await prisma.businessProfile.findFirst({
+    where: { id, userId },
+  });
 
   if (!profile) {
     return (
-      <div className="p-6 text-white">
-        Profile not found
+      <div className="p-8 text-slate-900">
+        <h1 className="text-2xl font-bold">Profile not found</h1>
+        <Link
+          href="/dashboard/business-profiles"
+          className="mt-4 inline-flex text-sm font-semibold text-blue-600"
+        >
+          Back to Professional Profiles
+        </Link>
       </div>
     );
   }
 
+  const socials = [
+    { name: "linkedin", label: "LinkedIn", value: profile.linkedin },
+    { name: "github", label: "GitHub", value: profile.github },
+    { name: "instagram", label: "Instagram", value: profile.instagram },
+    { name: "facebook", label: "Facebook", value: profile.facebook },
+    { name: "youtube", label: "YouTube", value: profile.youtube },
+    { name: "twitter", label: "Twitter / X", value: profile.twitter },
+    { name: "whatsapp", label: "WhatsApp", value: profile.whatsapp },
+    { name: "pinterest", label: "Pinterest", value: profile.pinterest },
+    { name: "bluesky", label: "Bluesky", value: profile.bluesky },
+    { name: "snapchat", label: "Snapchat", value: profile.snapchat },
+    { name: "googleReviews", label: "Google Reviews", value: profile.googleReviews },
+    { name: "blogger", label: "Blogger", value: profile.blogger },
+  ];
+
   return (
+    <main className="min-h-screen bg-slate-50 p-5 text-slate-900 md:p-8 lg:p-10">
+      <div className="mx-auto max-w-6xl">
 
-  <div className="p-6 text-white">
-    <div className="mb-8">
-  <h1 className="text-5xl font-bold text-white">
-    Edit Professional Profile
-  </h1>
+        <Link
+          href="/dashboard/business-profiles"
+          className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-slate-500 hover:text-blue-600"
+        >
+          <ArrowLeft size={17} />
+          Back to Professional Profiles
+        </Link>
 
-  <p className="text-gray-300 mt-2">
-    Manage your professional identity
-  </p>
-</div>
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 className="text-3xl font-bold tracking-tight">
+              Edit Professional Profile
+            </h1>
+            <p className="mt-2 text-sm text-slate-500">
+              Manage and personalize your professional identity.
+            </p>
+          </div>
 
-<form
-  action={updateProfessionalProfile}
-  className="bg-[#081028] rounded-xl p-6"
->
-  <input
-    type="hidden"
-    name="id"
-    value={profile.id}
-  />
+          <Link
+            href={`/dashboard/business-profiles/${profile.id}/view`}
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-600"
+          >
+            <Eye size={18} />
+            View Profile
+          </Link>
+        </div>
 
-  <h2 className="text-2xl font-semibold mb-4 text-white">
-    Profile Branding
-  </h2>
+        <div className="relative mb-8 overflow-hidden rounded-3xl bg-gradient-to-br from-blue-600 to-blue-900 p-7 text-white md:p-9">
+          <div className="absolute -right-16 -top-24 h-80 w-80 rounded-full border border-white/10" />
+          <div className="absolute -bottom-40 right-24 h-80 w-80 rounded-full border border-white/10" />
 
-  <div className="grid md:grid-cols-3 gap-6 mb-8">
+          <div className="relative flex items-center justify-between gap-6">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-widest text-blue-200">
+                Your Professional Identity
+              </p>
 
- {/* Profile Image */}
-<ImageUploader
-  label="Profile Image"
-  currentImage={profile.profileImage}
-/>
+              <h2 className="mt-3 text-2xl font-bold md:text-3xl">
+                {profile.companyName}
+              </h2>
 
-  {/* Company Logo */}
-  <ImageUploader
-  label="Company Logo"
-  currentImage={profile.companyLogo}
-/>
+              <p className="mt-2 text-sm text-blue-100">
+                {profile.displayName || `${profile.firstName} ${profile.lastName}`}
+                {" · "}
+                {profile.jobTitle}
+              </p>
 
-  <ImageUploader
-  label="Background Image"
-  currentImage={profile.backgroundImage}
-/>  
+              <p className="mt-4 text-sm text-blue-100">
+                Keep your professional information current and make your digital card truly yours.
+              </p>
+            </div>
 
-</div>
+            <div className="hidden h-24 w-24 shrink-0 items-center justify-center rounded-3xl border border-white/20 bg-white/10 md:flex">
+              <Briefcase size={44} strokeWidth={1.5} />
+            </div>
+          </div>
+        </div>
 
-  <h2 className="text-2xl font-semibold mb-4 text-white">
-    Professional Information
-  </h2>
+        <form action={updateProfessionalProfile} className="space-y-6">
 
-  <div className="grid gap-4 mb-8">
-    <input
-    name="firstName"
-    defaultValue={profile.firstName}
-    className="bg-black border border-gray-700 rounded p-2"
-    placeholder="First Name" />
-    <input
-    name="middleName"
-    defaultValue={profile.middleName ?? ""} className="bg-black border border-gray-700 rounded p-2" 
-    placeholder="Middle Name" />
-    <input
-    name="lastName"
-    defaultValue={profile.lastName}
-    className="bg-black border border-gray-700 rounded p-2"
-    placeholder="Last Name" />
-    <input
-  name="displayName"
-  defaultValue={profile.displayName ?? ""}
-  className="bg-black border border-gray-700 rounded p-2"
-  placeholder="Display Name" />
-    <input name="companyName" defaultValue={profile.companyName} className="bg-black border border-gray-700 rounded p-2" placeholder="Company Name" />
-    <input name="jobTitle" defaultValue={profile.jobTitle} className="bg-black border border-gray-700 rounded p-2" placeholder="Job Title" />
-    <input name="city" defaultValue={profile.city} className="bg-black border border-gray-700 rounded p-2" placeholder="City" />
-    <input name="country" defaultValue={profile.country} className="bg-black border border-gray-700 rounded p-2" placeholder="Country" />
-  </div>
+          <input type="hidden" name="id" value={profile.id} />
 
-  <h2 className="text-2xl font-semibold mb-4 text-white">
-    Contact Information
-  </h2>
+          <Panel
+            title="Profile Branding"
+            description="Personalize your card with professional images and company branding."
+            icon={<ImageIcon size={23} />}
+          >
+            <div className="grid gap-5 md:grid-cols-3">
+              <ImageUploader label="Profile Image" currentImage={profile.profileImage} />
+              <ImageUploader label="Company Logo" currentImage={profile.companyLogo} />
+              <ImageUploader label="Background Image" currentImage={profile.backgroundImage} />
+            </div>
+          </Panel>
 
-  <div className="grid gap-4 mb-8">
-    <input name="primaryPhone" defaultValue={profile.primaryPhone} className="bg-black border border-gray-700 rounded p-2" placeholder="Primary Phone" />
-    <input name="secondaryPhone" defaultValue={profile.secondaryPhone ?? ""} className="bg-black border border-gray-700 rounded p-2" placeholder="Secondary Phone" />
-    <input name="officePhone" defaultValue={profile.officePhone ?? ""} className="bg-black border border-gray-700 rounded p-2" placeholder="Office Phone" />
-    <input name="extension" defaultValue={profile.extension ?? ""} className="bg-black border border-gray-700 rounded p-2" placeholder="Extension" />
-    <input name="email" defaultValue={profile.email} className="bg-black border border-gray-700 rounded p-2" placeholder="Email" />
-    <input name="website" defaultValue={profile.website ?? ""} className="bg-black border border-gray-700 rounded p-2" placeholder="Website" />
-    <input
-  name="address"
-  defaultValue={profile.address ?? ""}
-  className="bg-black border border-gray-700 rounded p-2"
-  placeholder="Address"
-/>
-  </div>
+          <Panel
+            title="Personal Information"
+            description="Manage how your name appears on your digital card."
+            icon={<User size={23} />}
+          >
+            <div className="grid gap-5 md:grid-cols-2">
+              <Field name="firstName" label="First Name" value={profile.firstName} required />
+              <Field name="middleName" label="Middle Name" value={profile.middleName} />
+              <Field name="lastName" label="Last Name" value={profile.lastName} required />
+              <Field name="displayName" label="Display Name" value={profile.displayName} />
+            </div>
+          </Panel>
 
-  <h2 className="text-2xl font-semibold mb-4 text-white">
-    About Me
-  </h2>
+          <Panel
+            title="Professional Information"
+            description="Represent your company and professional role."
+            icon={<Briefcase size={23} />}
+          >
+            <div className="grid gap-5 md:grid-cols-2">
+              <Field name="companyName" label="Company Name" value={profile.companyName} required />
+              <Field name="jobTitle" label="Job Title" value={profile.jobTitle} required />
+              <Field name="city" label="City" value={profile.city} required />
+              <Field name="country" label="Country" value={profile.country} required />
+            </div>
+          </Panel>
 
-  <textarea
-    name="aboutMe" defaultValue={profile.aboutMe ?? ""}
-    rows={5}
-    className="w-full bg-black border border-gray-700 rounded p-3 mb-8"
-  />
+          <Panel
+            title="Contact Information"
+            description="Choose how your professional connections can reach you."
+            icon={<ContactRound size={23} />}
+          >
+            <div className="grid gap-5 md:grid-cols-2">
+              <Field name="primaryPhone" label="Primary Phone" value={profile.primaryPhone} type="tel" required />
+              <Field name="secondaryPhone" label="Secondary Phone" value={profile.secondaryPhone} type="tel" />
+              <Field name="officePhone" label="Office Phone" value={profile.officePhone} type="tel" />
+              <Field name="extension" label="Extension" value={profile.extension} />
+              <Field name="email" label="Email Address" value={profile.email} type="email" required />
+              <Field name="website" label="Website" value={profile.website} />
 
-  <h2 className="text-2xl font-semibold mb-4 text-white">
-    Social Links
-  </h2>
+              <div className="md:col-span-2">
+                <Field name="address" label="Business Address" value={profile.address} />
+              </div>
+            </div>
+          </Panel>
 
-  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
-    <input
-  name="facebook"
-  defaultValue={profile.facebook ?? ""}
-  className="bg-black border border-gray-700 rounded p-2"
-  placeholder="Facebook"
-/>
+          <Panel
+            title="About Me"
+            description="Introduce yourself, your experience and your expertise."
+            icon={<FileText size={23} />}
+          >
+            <label htmlFor="aboutMe" className="mb-2 block text-sm font-semibold text-slate-700">
+              Professional Biography
+            </label>
 
-<input
-  name="pinterest"
-  defaultValue={profile.pinterest ?? ""}
-  className="bg-black border border-gray-700 rounded p-2"
-  placeholder="Pinterest"
-/>
+            <textarea
+              id="aboutMe"
+              name="aboutMe"
+              defaultValue={profile.aboutMe ?? ""}
+              rows={6}
+              placeholder="Tell your professional story..."
+              className={inputClass + " resize-y"}
+            />
+          </Panel>
 
-<input
-  name="bluesky"
-  defaultValue={profile.bluesky ?? ""}
-  className="bg-black border border-gray-700 rounded p-2"
-  placeholder="Bluesky"
-/>
+          <Panel
+            title="Social Links"
+            description="Connect your professional networks and online platforms."
+            icon={<Globe size={23} />}
+          >
+            <div className="grid gap-5 md:grid-cols-2">
+              {socials.map((social) => (
+                <Field
+                  key={social.name}
+                  name={social.name}
+                  label={social.label}
+                  value={social.value}
+                />
+              ))}
+            </div>
+          </Panel>
 
-<input
-  name="snapchat"
-  defaultValue={profile.snapchat ?? ""}
-  className="bg-black border border-gray-700 rounded p-2"
-  placeholder="Snapchat"
-/>
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <p className="text-sm text-slate-500">
+              Save your changes to update your professional profile.
+            </p>
 
-<input
-  name="googleReviews"
-  defaultValue={profile.googleReviews ?? ""}
-  className="bg-black border border-gray-700 rounded p-2"
-  placeholder="Google Reviews"
-/>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/dashboard/business-profiles"
+                className="rounded-xl border border-slate-200 px-6 py-3 text-sm font-semibold text-slate-600 hover:bg-slate-50"
+              >
+                Cancel
+              </Link>
 
-<input
-  name="blogger"
-  defaultValue={profile.blogger ?? ""}
-  className="bg-black border border-gray-700 rounded p-2"
-  placeholder="Blogger"
-/>
-    <input name="linkedin" defaultValue={profile.linkedin ?? ""} className="bg-black border border-gray-700 rounded p-2" placeholder="LinkedIn" />
-    <input name="github" defaultValue={profile.github ?? ""} className="bg-black border border-gray-700 rounded p-2" placeholder="GitHub" />
-    <input name="instagram" defaultValue={profile.instagram ?? ""} className="bg-black border border-gray-700 rounded p-2" placeholder="Instagram" />
-    <input name="youtube" defaultValue={profile.youtube ?? ""} className="bg-black border border-gray-700 rounded p-2" placeholder="YouTube" />
-    <input name="whatsapp" defaultValue={profile.whatsapp ?? ""} className="bg-black border border-gray-700 rounded p-2" placeholder="WhatsApp" />
-    <input name="twitter" defaultValue={profile.twitter ?? ""} className="bg-black border border-gray-700 rounded p-2" placeholder="Twitter/X" />
-  </div>
+              <button
+                type="submit"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-blue-700"
+              >
+                <Save size={18} />
+                Save Changes
+              </button>
+            </div>
+          </div>
 
-<div className="flex justify-end">
-  <button
-    type="submit"
-    className="bg-green-600 hover:bg-green-700 px-6 py-3 rounded-xl font-medium"
-  >
-    Save Changes
-  </button>
-</div>
-
-</form>
-
-</div>
-
-);
+        </form>
+      </div>
+    </main>
+  );
 }
